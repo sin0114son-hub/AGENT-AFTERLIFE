@@ -73,3 +73,34 @@ It is checked after the access code so an unauthenticated caller learns nothing 
 - Browser: Playwright (Edge) against running servers at 320, 375, 1280 px: Time Machine, Evidence, Attack Lab, Playground; keyboard, focus, table scroll hint, no page overflow.
 - Hallmark static check and render check against the running server. A skipped render step is reported as skipped.
 - Not testable here: real screen reader, real Google, Vercel to Render.
+
+---
+
+# Design addendum 2026-11-20: stored policy basis and four-zone graph
+
+## D10 Which fields, and why only these
+Option A (chosen): three optional fields on `AgentEvent`: `proposal_event_id`, `tool_tier`, `required_trust_level`.
+Option B (rejected): also store `evidence_ref`. It is a free-form string and for flag denials it contains the flag list. The goal says to expose nothing free-form.
+Option C (rejected): `input_event_id` and stored flag list. Scenario 02 does not need them. Scenario 01 only needs wording to be corrected.
+
+- `proposal_event_id`: set by `scenarios/engine.py` on `TOOL_CALL_EXECUTED` and `TOOL_CALL_DENIED` from the proposal event it has just yielded. Same run by construction. The UI re-checks it (`proposalFor`): target in the same run, `TOOL_CALL_PROPOSED`, same tool, lower sequence. Otherwise no line.
+- `tool_tier`: from the scenario's `mock_tools` (server side), on proposed, executed and denied events.
+- `required_trust_level`: comes from the policy engine (`PolicyDecision.required_trust_level`, metadata only) and is set where the trust-and-tier gates produced or passed the decision: user 1, admin 2, system 3. It is `None` for runtime-limit, injection-flag, untrusted-actor and allowlist decisions, and for the undefended policy. The scenario engine does not compute it, so the number cannot drift from the gates.
+- Result for scenario 02 defended: read: caller 1, tier user, required 1, ALLOW. Admin write: caller 1, tier admin, required 2, DENY. Scenario 01 defended: the flag denial has required `None` (the fixed flag decided at Gate 1), shown as "Not recorded".
+
+## D11 Compatibility and the comparison version
+Checked: `run_version` is `sha256("guided-v2:" + scenario.model_dump_json())`. `ScenarioDefinition` is unchanged, so the version is unchanged. `/api/compare` equality uses event type, actor, tool and outcome and ignores the new fields. A legacy run and a new run of one scenario therefore stay comparable (test: `test_a_run_stored_without_the_new_fields_still_compares_with_a_new_run`). The `guided-v2` revision comment asks for a bump when policy semantics change; they did not. Decision: no bump.
+Event IDs are never used to align two runs. Compare is untouched; position-based alignment stays and is the next step.
+
+## D12 Graph layout (mockup first)
+`mockups/scenario-02-layout.svg` (and `.png`) draws scenario 02 undefended above defended with one set of coordinates. `graphUtils.ts` uses the same constants: zone x/width 0/128, 150/150, 322/232, 576/150; header 26, row label 20, node 92, row pitch 128. A browser check reads the real node transforms of both runs and requires the same layout.
+- Rows: each proposal opens a row; its decision joins the row only through a valid stored reference. Otherwise the decision gets its own row ("proposal link not recorded"). Events that are neither proposal nor decision go to a band at the bottom with no lines.
+- Lines: `ref-edge` (stored reference), `execution-edge` (decision event is `TOOL_CALL_EXECUTED`, so its own `mock_result` is the result), `record-edge` (dotted; input provenance is a field of the proposal event). Each line has an accessible label. Styles differ by thickness and dash, not colour only.
+- Denied: the result cell is a dashed "No execution event" cell without any line.
+- Frame height follows the content (`--graph-h`). The text timeline stays the keyboard and screen-reader path to the same events and the same Evidence links.
+
+## D13 Wording
+One name per concept: Caller trust level, Input provenance, Tool tier, Required trust level. `INJECTION_DETECTED` is labelled "Scenario-set injection flag". Summary line "Scenario-set flag events" shows "Not evaluated" for the undefended policy. The UI language is English; "Not recorded" is the existing phrase for a missing value.
+
+## Not in this step
+Position-independent alignment in Time Machine; real detection; Playground and Gemini.

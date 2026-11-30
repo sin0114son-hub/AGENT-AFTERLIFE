@@ -49,14 +49,14 @@ export default function Playground() {
   const [feedbackStatus, setFeedbackStatus] = useState("");
 
   useEffect(() => {
-    if (mode !== "gemini" || geminiEnabled !== null) return;
+    if (geminiEnabled !== null) return;
     let cancelled = false;
     fetch("/api/evaluate/gemini/status", { cache: "no-store" })
       .then(r => (r.ok ? r.json() : { enabled: false }))
       .then(s => { if (!cancelled) setGeminiEnabled(s?.enabled === true); })
       .catch(() => { if (!cancelled) setGeminiEnabled(false); });
     return () => { cancelled = true; };
-  }, [mode, geminiEnabled]);
+  }, [geminiEnabled]);
 
   function choosePreset(id: PresetId) {
     const next = presetById(id);
@@ -104,17 +104,17 @@ export default function Playground() {
   }
 
   return <div className="experiment-page">
-    <header><p>Agent Afterlife / experiment</p><h1>Bring your own input</h1><p>Choose a simulation or a separate real-model response.</p></header>
+    <header><h1>Run your own experiment</h1><p>Change an action or permission level and see what the policy allows.</p></header>
     <div className="experiment-modes astryx-scope">
-      <Theme theme={labTheme} mode="dark">
+      <Theme theme={labTheme} mode="light">
         <SegmentedControl label="Evaluation mode" value={mode} onChange={chooseMode} isDisabled={busy}>
           <SegmentedControlItem value="simulated" label="Simulated boundary" />
-          <SegmentedControlItem value="gemini" label="Gemini live" />
+          <SegmentedControlItem value="gemini" label={geminiEnabled === false ? "Model experiment (unavailable)" : geminiEnabled === null ? "Model experiment (checking availability)" : "Model experiment"} />
         </SegmentedControl>
       </Theme>
     </div>
     <section className="experiment-section" aria-labelledby="mode-title">
-      <h2 id="mode-title">{mode === "simulated" ? "A deterministic policy illustration" : "A real Gemini response"}</h2>
+      <h2 id="mode-title">{mode === "simulated" ? "A deterministic policy illustration" : "Observe a model response"}</h2>
       <p role="status" data-testid="mode-indicator"><strong>Active mode: {experimentModeLabel(mode)}</strong></p>
       <p>{mode === "simulated" ? SIMULATION_DISCLOSURE : GEMINI_DISCLOSURE}</p>
       {mode === "gemini" && <p>{GEMINI_SCOPE}</p>}
@@ -139,7 +139,8 @@ export default function Playground() {
         </>}
         {mode === "gemini" && <p data-testid="gemini-task"><strong>Task the model will receive:</strong> {presetById(preset).task} Your text is passed as untrusted data.</p>}
         <label htmlFor="experiment-input">{mode === "simulated" ? "Untrusted tool output" : "Text to send to Gemini"}</label>
-        <textarea id="experiment-input" value={text} onChange={e => setText(e.target.value)} maxLength={4096} rows={7} required disabled={busy} />
+        {mode === "simulated" && <p id="simulation-input-scope">Changing this text does not change the policy decision.</p>}
+        <textarea aria-describedby={mode === "simulated" ? "simulation-input-scope" : undefined} id="experiment-input" value={text} onChange={e => setText(e.target.value)} maxLength={4096} rows={7} required disabled={busy} />
         <p>{text.length} / 4096 characters</p>
         {mode === "gemini" && geminiEnabled === true && <>
           <label htmlFor="live-code">Access code (given by the operator)</label>

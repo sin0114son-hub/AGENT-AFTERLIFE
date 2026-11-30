@@ -1,5 +1,9 @@
 # Requirements: Guided evidence explanations
 
+## Attack Lab presentation update
+
+Attack Lab now uses a scenario brief, a verified result, and a selectable audit list. The canvas presentation in R10 is superseded. The recorded policy basis, validated proposal references, same-event mock results, and exact Evidence links still apply. The original graph-specific browser script is retained for the pre-redesign canvas. Use the Guided Evidence, input matrix, and resource scope browser checks for the current route.
+
 Spec created 2026-11-18 by Kiro. Based on the independent verification in `C:\mysite\afterlife-independent-20261118`.
 Earlier "tests passed" reports are reference only. A task here is done only when it was verified against the current source.
 
@@ -85,3 +89,69 @@ and can do this on a 320 px phone with a keyboard.
 
 ## Non-goals
 Real Gemini calls, deployment, Vercel to Render path, a screen reader run, changes to the injection detector (flags are still fixture-driven).
+
+---
+
+# Addendum 2026-11-20: stored policy basis and a four-zone Attack Lab (Kiroween Frankenstein candidate)
+
+Baseline: `C:\mysite\afterlife-submission-review-20261118`, branch `test/protected-proxy`, HEAD `fff089639fcafb6ddd61e739868a9b2cd900eeaf`.
+Tracked files were clean at the start. Untracked `.hallmark/` and the `*-final-*.log` files are user files and stay untouched.
+Backend baseline before this addendum: 160 passed. Node baseline: 22 passed. `tsc --noEmit` exit 0.
+No commit, push or deploy. No change to policy decisions, no new scenario, no Playground or Gemini change.
+
+## Goal of this addendum
+
+A judge opens Attack Lab, runs scenario 02 defended and undefended, and can read from the **stored events** why the normal read stayed allowed and
+why only the admin change was stopped. They can open the exact audit row behind each statement.
+
+## Problems found in the 2026-11-20 review (re-checked against the baseline code)
+
+| ID | Problem | Where |
+|---|---|---|
+| P14 | A decision event does not say which proposal it evaluated, which tier the tool has, or which trust level the policy asked for. `evidence_ref` is computed and thrown away. | `scenarios/engine.py`, `models.AgentEvent`, `policy/engine.py` |
+| P15 | The graph is one column ordered by sequence. A read and an admin write look alike. Nothing shows where the block happens. | `graphUtils.ts`, `ReactFlowGraph.tsx` |
+| P16 | `Injection detected`, `Injections: N` and "injection detection" read like a real detector. The flags are fixed in the scenario file. In the undefended run the flags are not evaluated, yet the page shows `Injections: 0`. | `explain.ts`, `graphUtils.ts`, `attack-lab/page.tsx`, `evidence/page.tsx` |
+| P17 | Time Machine calls the first positional difference "First event difference" next to the key decision. In scenario 01 the two are different events. | `time-machine/page.tsx`, `explain.ts` |
+| P18 | One field is called "Source trust level" in the decision card and "Caller trust" in the tables. Input provenance and caller trust are not told apart. | `explain.ts`, `evidence/page.tsx`, `attack-lab/page.tsx` |
+
+## Requirements
+
+### R9 Stored policy basis (P14)
+- R9.1 Every `TOOL_CALL_EXECUTED` and `TOOL_CALL_DENIED` event has an optional `proposal_event_id`: the `event_id` of the `TOOL_CALL_PROPOSED` event of **the same run** that the policy evaluated. It is `null` on all other events.
+- R9.2 Every tool-call event (proposed, executed, denied) has an optional `tool_tier` (`user`, `admin`, `system`) taken from the scenario's mock tool definition.
+- R9.3 Every decision event has an optional `required_trust_level`. It is set by the policy engine, not guessed by the scenario engine, and only when the trust-and-tier gates were evaluated (user tier 1, admin tier 2, system tier 3). When the decision was made earlier (injection flag, untrusted actor, allowlist, runtime limit) or no trust check ran (undefended policy) it is `null` and the UI shows "Not recorded".
+- R9.4 Nothing free-form is added. `evidence_ref` (it can contain flag lists), raw tool arguments and secrets are not stored in events. The injection flag list is not stored either; the page says it is set by the scenario file.
+- R9.5 Events stored before this change load unchanged. A decision without a valid reference gets no link line in the graph. A reference is valid only when the target is a `TOOL_CALL_PROPOSED` event of the same run, for the same tool, with a lower sequence number.
+- R9.6 Policy decisions are unchanged for every input of the gate grid (outcome and reason code pinned by a test).
+- R9.7 The compare version is not changed. Optional fields do not change the scenario definition hash, and compare equality ignores them, so old and new runs of one scenario stay comparable. A test pins both facts.
+- R9.8 Event IDs differ per run. They are never used to line up two runs.
+
+### R10 Four zones (P15)
+- R10.1 Attack Lab's graph has four zones in this order: **Input source / Action proposal / Policy boundary / Mock result**.
+- R10.2 Each proposed action has its own row. A read and an admin change are never in the same row. The row title names the tool and its recorded tier.
+- R10.3 A line between a proposal and a decision is drawn only when R9.5 holds. A line from a decision to a mock result is drawn only when that decision event is `TOOL_CALL_EXECUTED`. A `TOOL_CALL_DENIED` flow ends at the policy boundary: the result cell says that no execution event exists and has no line.
+- R10.4 Events that are neither proposal, decision nor result (flag event, run complete, error) are listed in a separate band without lines. Order alone never creates a line.
+- R10.5 A legend explains line styles without relying on colour.
+- R10.6 At 1280×800 the two rows, the zone names, and the reason for the block are readable without zoom.
+
+### R11 Selection and evidence (P14, P18)
+- R11.1 Selecting a node shows tool, outcome, reason code, caller trust, tool tier, required trust level, the evaluated proposal (sequence number) and whether a mock execution event exists. Missing values read "Not recorded".
+- R11.2 One plain sentence explains the decision from the stored fields only. If a needed field is missing it falls back to the documented rule for the reason code.
+- R11.3 The selected-event panel links to the same event in Evidence (`event_id`). Evidence adds columns for tool tier, required trust level and evaluated proposal.
+- R11.4 One name per concept: "Caller trust level" (what the policy used for the caller), "Input provenance" (where the input came from), "Tool tier" (what the tool is), "Required trust level" (what the policy asked for). "Source trust level" is removed.
+
+### R12 Scenario 01 wording and Time Machine (P16, P17)
+- R12.1 `INJECTION_DETECTED` is shown as "Scenario-set injection flag". Where a sentence says detected, it says the scenario file sets the flags and nothing reads the input text.
+- R12.2 In the undefended policy the flags are not evaluated. Summary lines show "Not evaluated" and never "0 detected". The defended count is labelled "Scenario-set flag events".
+- R12.3 `INJECTION_FLAGGED` stays recorded as the reason of that run. Its description says the flags come from the scenario file.
+- R12.4 Time Machine names the first positional difference "First difference in recorded order" and keeps "Key policy decision" as a separate block. It states that rows are matched by position and that event IDs are never matched across runs.
+- R12.5 The positional alignment itself is not redesigned in this step (next step).
+
+### R13 Verification (R9 to R12)
+- R13.1 Both scenarios, defended and undefended, run through the real API. Stored events equal streamed events.
+- R13.2 Scenario 02: both modes show the normal read as an executed mock result. The defended admin change has no execution line and ends at the policy boundary. The undefended one has an execution line.
+- R13.3 Every `proposal_event_id` in a run points to a proposal of that run. Graph and Evidence open the same `event_id`.
+- R13.4 A legacy run (events without the new fields) opens in the graph, timeline, Evidence and Time Machine with no guessed line.
+- R13.5 Scenario 01 shows the fixed flag event apart from the policy decision, and Time Machine shows first difference and key decision separately.
+- R13.6 Browser check at 1280×800 (desktop) and 320 px. Keyboard: tab to a node, Enter opens details and the Evidence link. The timeline list reaches the same events. With reduced motion the content is the same.
+- R13.7 Not verified here: a real screen reader, a real model, deployment.

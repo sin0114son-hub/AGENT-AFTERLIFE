@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { navModeLabel, experimentModeLabel, NEUTRAL_LABEL } from "./app/lib/modeLabel.ts";
-import { FEEDBACK_SCOPE, FEEDBACK_SAVED, GEMINI_DISCLOSURE, SIMULATION_DISCLOSURE } from "./app/lib/playgroundCopy.ts";
+import { FEEDBACK_SCOPE, FEEDBACK_SAVED, GEMINI_CONSENT, GEMINI_DISCLOSURE, SIMULATION_DISCLOSURE } from "./app/lib/playgroundCopy.ts";
 
 test("guided routes say GUIDED", () => {
   for (const p of ["/attack-lab", "/time-machine", "/evidence", "/attack-lab/x"]) assert.equal(navModeLabel(p), "MODE A · GUIDED");
@@ -36,7 +36,9 @@ test("feedback and disclosure copy is accurate", () => {
   assert.match(FEEDBACK_SCOPE, /not sent to the team/);
   assert.match(FEEDBACK_SAVED, /browser tab only/);
   assert.match(FEEDBACK_SAVED, /not sent to the team/);
-  assert.match(GEMINI_DISCLOSURE, /sent to Google/);
+  assert.match(GEMINI_DISCLOSURE, /consent and submit.*sends your text to Google/);
+  for (const copy of [GEMINI_DISCLOSURE, GEMINI_CONSENT]) assert.match(copy, /free/i); // free quota may be used to improve products (Google terms, checked 2026-11)
+  assert.match(GEMINI_DISCLOSURE, /people may read/);
   assert.match(SIMULATION_DISCLOSURE, /not on the text/);
   assert.match(SIMULATION_DISCLOSURE, /does not detect attacks or prove security/);
 });

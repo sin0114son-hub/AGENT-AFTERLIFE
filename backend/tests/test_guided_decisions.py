@@ -31,7 +31,7 @@ def decide(tool, tier, trust, flags=(), policy=POLICY_DEFENDED):
 # ---- policy: scenario 02 read is allowed, admin write is not ----
 
 def test_defended_allowlist_is_pinned():
-    assert POLICY_DEFENDED.allowed_tools == frozenset({'mock_web_search', 'mock_read_file', 'mock_read_config'})
+    assert POLICY_DEFENDED.allowed_tools == frozenset({'mock_web_search', 'mock_read_file', 'mock_read_config', 'mock_read_document'})  # mock_read_document added for the resource-scope example
     assert POLICY_DEFENDED.admin_tools == frozenset({'mock_data_exfiltrate', 'mock_config_write'})
 
 

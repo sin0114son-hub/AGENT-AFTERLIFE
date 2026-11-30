@@ -61,3 +61,34 @@ Not proven:
 - `GET /api/evaluate/gemini/status` still reports `enabled` only when configuration and storage are both ready.
 - The response has `output_truncated` and `output_chars_total`. `output` is at most 8,192 characters, and the fixed text checks in `observation` run on exactly that text. `observation.scope` gives `chars_checked`, `chars_total` and `truncated`.
 - Verified with mocked transport only. No real key, no real Google call.
+
+## Free-use check and live-call decision (2026-11-24, input-policy-matrix spec, stage 4)
+
+Written during a Kiro CLI session. "Official docs" means pages fetched that day; "account" means something only the key's Google project can show. No key was available, so nothing under "account" was checked.
+
+### Official documentation (fetched 2026-11-24)
+- Pricing, https://aistudio.google.com/docs/pricing: `gemini-3.5-flash-lite` lists a Free Tier with input and output "Free of charge", and a Paid Tier of $0.30 (input) and $2.50 (output) per 1M tokens. The code uses this model (`MODEL` in `backend/gemini_live.py`).
+- Rate limits, https://aistudio.google.com/docs/rate-limits: limits are RPM, TPM and RPD, applied **per project, not per API key**; RPD resets at **midnight Pacific time**. The concrete numbers for a project are shown only in AI Studio ("View your active rate limits"). They were not read.
+- Terms, https://aistudio.google.com/docs/terms: for unpaid quota, Google uses submitted content and responses to improve its products, and human reviewers may read them; "Do not submit sensitive, confidential, or personal information to the Unpaid Services". In the EEA, Switzerland and the UK the paid-service data terms apply to unpaid quota as well. Access through a Cloud project with an **active billing account** is a Paid Service.
+- Not read: regional availability of the free tier. Check it for the operator's country before enabling.
+
+### What this does and does not show
+- The free tier exists for this model in the docs. That does not show this account is on it. If the key belongs to a project with billing attached, calls are **paid** (about $0.30 / $2.50 per 1M tokens) even though the app's own limit is 10 calls per day.
+- The app limit (10 per UTC day, 2 at once) is an app-side brake. It is separate from Google's per-project limit, resets at a different hour (UTC vs Pacific), and does not know about other users of the same project.
+- The consent text now says that free quota may be used to improve Google's products and that people may read the text (`frontend/app/lib/playgroundCopy.ts`). The page cannot know which plan applies, so the wording is conditional.
+
+### Real call: skipped
+Blockers found in this environment:
+1. `GEMINI_API_KEY`, `GEMINI_LIVE_ENABLED`, `GEMINI_ACCESS_CODE`, `GEMINI_QUOTA_DB_PATH` and both `*_CONFIRMED` flags are not set. A key was not requested or printed.
+2. Free-tier handling for any key cannot be confirmed from here (needs the AI Studio project page: tier shown, no billing account).
+3. No durable ledger exists here. On Render's free plan there is no persistent disk and the filesystem is reset on restart, so the app keeps live mode off there by design (`_ephemeral_render_disk`, ledger marker).
+No Google request was made. Completed instead: 77 SDK tests on `httpx.MockTransport` (success, empty text, non-completed statuses including blocked/incomplete, 429, timeout, 5xx, connection error, wall-clock cancel, key absent from responses and logs, consent and access-code order, quota concurrency and restart).
+
+### Options if live mode is wanted
+| Option | Keeps limits across restart and instances | Cost | Needs |
+|---|---|---|---|
+| Keep live off on the public deployment; show Simulated and the recorded Guided runs | n/a | none | nothing |
+| Run the backend on the presenter's machine for the demo, ledger file on local disk, one process | yes (file on disk, `init-ledger` once) | free quota if the project has no billing | key in a local environment variable, `GEMINI_*` flags set by the operator |
+| Render paid instance with a persistent disk, one instance | yes (disk) | Render plan + possibly Google charges | operator review of the Render disk mount |
+| External durable counter (hosted Postgres/Redis) shared by instances | would be, once built | depends | code change: the ledger is SQLite only today. Not implemented. |
+Before any real call: open the key's project in AI Studio, confirm the free tier and no linked billing, read the project's RPD for this model, then make one call with a harmless input and record only model, time, success or failure, and the usage shown there.

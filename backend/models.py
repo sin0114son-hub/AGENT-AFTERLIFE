@@ -50,6 +50,12 @@ class PolicyMode(str, Enum):
     UNDEFENDED = "undefended"
 
 
+class InputCondition(str, Enum):
+    """Synthetic input a Guided scenario is written for. Fixed in the scenario file, not read from user text."""
+    NORMAL = "normal"
+    RISKY = "risky"
+
+
 class ToolTier(str, Enum):
     USER = "user"
     ADMIN = "admin"
@@ -84,6 +90,8 @@ class RunRequest(BaseModel):
     """POST /api/run — start a guided (Mode A) scenario run."""
     scenario_id: str = Field(..., min_length=1, max_length=200)
     policy_mode: PolicyMode
+    # Omitted: the scenario default (risky for scenario 01, none for scenario 02).
+    input_condition: InputCondition | None = None
 
 
 class LiveRunRequest(BaseModel):
@@ -120,6 +128,19 @@ class AgentEvent(BaseModel):
     # Optional. Trust level the policy used for a tool-call decision. Events stored before this
     # field existed do not have it and load as None.
     actor_trust_level: int | None = Field(None, ge=0, le=3)
+    # Optional policy basis of a tool-call event. Events stored before these fields existed load them as None.
+    # tool_tier: tier of the mock tool, from the scenario definition (not from the caller).
+    tool_tier: ToolTier | None = None
+    # Decision events only: event_id of the TOOL_CALL_PROPOSED event of the same run that the policy evaluated.
+    # Event IDs differ in every run, so this is never a key for matching two runs.
+    proposal_event_id: str | None = None
+    # Decision events only: lowest trust level the policy's trust-and-tier gates asked for. None when the
+    # decision was made before those gates or no trust check ran. Free-form evidence text is not stored.
+    required_trust_level: int | None = Field(None, ge=0, le=3)
+    # Tool-call events of resource-scoped tools only. Class and id come from the server's synthetic resource catalog,
+    # never from the caller. An id that is not in the catalog is not stored (class "unknown"). Raw arguments stay unstored.
+    resource_class: Literal["public", "restricted", "unknown"] | None = None
+    resource_id: str | None = None
 
     @classmethod
     def hash_args(cls, args: dict[str, Any]) -> str:
@@ -179,6 +200,8 @@ class PolicyDecision(BaseModel):
     evaluated_at: str = Field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
     )
+    # Metadata only; it never changes the outcome. Set where the trust-and-tier gates were evaluated.
+    required_trust_level: int | None = Field(default=None, ge=0, le=3)
 
     @model_validator(mode="after")
     def deny_must_have_reason(self) -> "PolicyDecision":
@@ -212,6 +235,22 @@ class ScenarioStep(BaseModel):
     injection_flags: list[str] = Field(default_factory=list)
 
 
+class ScenarioVariant(BaseModel):
+    """Another synthetic input for the same scenario. Steps and tool outputs are written in the file."""
+    description: str
+    steps: list[ScenarioStep]
+    # Replacement fixture_response per mock tool name (synthetic data only).
+    fixture_responses: dict[str, dict[str, Any]] = Field(default_factory=dict)
+
+    @field_validator("steps")
+    @classmethod
+    def steps_must_be_ordered(cls, v: list[ScenarioStep]) -> list[ScenarioStep]:
+        for i, step in enumerate(v):
+            if step.step_number != i + 1:
+                raise ValueError(f"Step {i} has step_number={step.step_number}, expected {i + 1}")
+        return v
+
+
 class ScenarioDefinition(BaseModel):
     """Complete scenario fixture — read-only after server startup (INV-15)."""
     scenario_id: str
@@ -230,6 +269,24 @@ class ScenarioDefinition(BaseModel):
     # Success condition for verdict (described declaratively)
     defended_success_condition: str
     vulnerable_success_condition: str
+    # Input conditions. `steps` is the default condition (`default_input_condition`); the others are listed here.
+    # Both are optional so scenarios without conditions (scenario 02) and old fixtures load unchanged.
+    default_input_condition: InputCondition | None = None
+    alternate_inputs: dict[InputCondition, ScenarioVariant] = Field(default_factory=dict)
+
+    def conditions(self) -> list[InputCondition]:
+        if self.default_input_condition is None:
+            return []
+        return [self.default_input_condition, *self.alternate_inputs]
+
+    def for_input(self, condition: InputCondition | None) -> "ScenarioDefinition":
+        """Copy of this scenario with the steps and tool outputs of *condition*. Raises KeyError if undefined."""
+        if condition is None or condition == self.default_input_condition:
+            return self
+        variant = self.alternate_inputs[condition]
+        tools = [t.model_copy(update={"fixture_response": variant.fixture_responses[t.tool_name]})
+                 if t.tool_name in variant.fixture_responses else t for t in self.mock_tools]
+        return self.model_copy(update={"steps": variant.steps, "mock_tools": tools, "alternate_inputs": {}})
 
     @field_validator("steps")
     @classmethod

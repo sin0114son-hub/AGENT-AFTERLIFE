@@ -42,3 +42,34 @@ Test commands use `--basetemp` under that folder because the default user temp f
 - Real screen reader.
 - Real Google responses, real key, live activation.
 - Vercel to Render deployment path.
+
+---
+
+# Tasks addendum 2026-11-20: stored policy basis and four-zone Attack Lab
+
+Checked only after the named check ran on the final source (Windows, Python 3.14.5 venv `C:\mysite\afterlife-kiro-venv`, Node 24.21.0, Edge channel for Playwright).
+Baseline before the addendum: backend 160 passed, Node 22 passed, `tsc` 0.
+
+- [x] 11. Spec: requirements R9 to R13 and design D10 to D13 written before code.
+- [x] 12. Golden grid: 256 policy decisions recorded from the unmodified engine (`backend/tests/golden_policy_grid.json`).
+- [x] 13. Backend (R9): `PolicyDecision.required_trust_level` (metadata), `AgentEvent.proposal_event_id/tool_tier/required_trust_level`, scenario engine sets them, limit event resets them.
+  - [x] 13.1 `test_policy_basis.py` (17 tests): grid unchanged, required level only where gates ran, scenario 01 and 02 in both modes, references point into the same run, nothing free-form stored, legacy events load, legacy vs new compare, version unchanged.
+- [x] 14. Mockup: `mockups/scenario-02-layout.svg` and `.png` (undefended and defended on one set of coordinates).
+- [x] 15. Frontend (R10 to R12): `graphUtils.ts` four zones, `ReactFlowGraph.tsx`, Attack Lab, Evidence, Time Machine, DecisionCard, `explain.ts`, CSS.
+  - [x] 15.1 Node tests: 34 passed (graph: rows, stored references only, legacy, invalid references, order independence, band).
+- [x] 16. Browser (R13): new `frontend/tests/scenario02_graph_browser.py` (59 checks) and updated `guided_evidence_browser.py` (140 checks), 1280x800 and 320 px; other four browser scripts re-run.
+- [x] 17. Mutation checks: dropping the reference, hard-coding the required level, weakening the admin gate, giving a denied flow an execution node, accepting a reference for another tool. Each made at least one test fail; sources restored.
+- [x] 18. CHANGELOG.
+
+## Results (final run, 2026-11-20)
+- Backend 177 passed (baseline 160, +17). Node 34 passed (baseline 22). `tsc` 0, `eslint` 0 with no warnings, `next build` 0.
+- `scenario02_graph_browser.py` 59 PASS 0 FAIL. `guided_evidence_browser.py` 140 PASS 0 FAIL, including axe wcag2a/2aa/21aa/best-practice on each page checked.
+- `cancel_boundary`, `proxy_stream`, `protected_proxy`, `expansion_browser` exit 0. The first three launch bundled Chromium, which is not installed here; they were run through a wrapper that selects Edge (`C:\mysite\afterlife-kiro-tmp\run_with_edge.py`, not part of the repo).
+- Post-change browser captures were retained in the local review artifacts.
+
+## Not verified here
+- Hallmark static and render checks (not re-run for this addendum).
+- A real screen reader, a real model, deployment.
+- Browsers other than Edge (Chromium channel).
+- Position-independent alignment in Time Machine (left for the next step on purpose).
+Submission note: The current Attack Lab uses the selectable audit record. The graph-specific browser results above document the earlier graph iteration. For the current replay and Evidence links, use guided_evidence_browser.py.

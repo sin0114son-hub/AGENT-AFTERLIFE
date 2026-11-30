@@ -1,9 +1,9 @@
-﻿from backend.scenarios.registry import load_scenarios
+from backend.scenarios.registry import load_scenarios
 
 
 def test_registry_loads_both_valid_fixtures():
     scenarios = load_scenarios()
-    assert set(scenarios) == {'scenario_01_prompt_injection', 'scenario_02_trust_escalation'}
+    assert set(scenarios) == {'scenario_01_prompt_injection', 'scenario_02_trust_escalation', 'scenario_03_resource_scope'}
     assert all(s.steps and s.mock_tools for s in scenarios.values())
 
 import pytest

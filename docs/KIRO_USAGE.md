@@ -81,3 +81,12 @@ These will be created at Phase 5 start and verified by running a controlled task
 
 ## 2026-11-12 Codex continuation
 This continuation used Codex, PowerShell, Git, pytest, npm, Node tests and Playwright; it did not use Kiro, Kiro agents or Ralph. Skills read: ponytail, graphify, webapp-testing. Two implementation/verification iterations are recorded in TEST_BASELINE.md.
+
+## 2026-11-24 Kiro CLI session: input-policy-matrix
+Done in one Kiro CLI session with its file, PowerShell and web-fetch tools: read the repository and uncommitted changes, wrote `.kiro/specs/input-policy-matrix/{requirements,design,tasks}.md` before the code, implemented the four stages, ran the checks listed in `tasks.md`, and fetched Google's pricing, rate-limit and terms pages. Sub-agents, hooks, steering files and scheduled tasks were not used. The Spec files record what was run; numbers in them come from those runs. The real Gemini call was not made (see `docs/GEMINI_OPERATIONS.md`).
+
+## 2026-11-25 Kiro CLI session: run-completion-and-comparability
+Done in one Kiro CLI session with its file, PowerShell and web-search tools: read the working copy and its uncommitted changes, saved a copy of the pre-state outside the repo, reproduced both defects on a throwaway database, wrote .kiro/specs/run-completion-and-comparability/{bugfix,design,tasks}.md before the code, implemented the fix, ran the checks listed in that 	asks.md, and checked 8 deliberate breaks of the new logic against the new tests. The Spec was written by hand in the Bugfix Spec layout; the Kiro IDE Spec UI and its Correctness panel were not used. Sub-agents, hooks, steering files and scheduled tasks were not used. No Gemini call, no commit, no push.
+
+## 2026-11-25 Kiro CLI session: attack-lab-context-and-compare-clarity
+Done in one Kiro CLI session with its file, PowerShell and web-search tools: read the working copy and the Attack Lab redesign made after the previous task, saved a copy of the pre-state outside the repo, read the Next.js docs for navigation state, reproduced the three problems in a browser before changing anything, wrote .kiro/specs/attack-lab-context-and-compare-clarity/{bugfix,design,tasks}.md first, implemented the fix, and ran the checks listed in that 	asks.md. The Spec was written by hand in the Bugfix layout; the Kiro IDE Spec UI was not used. Sub-agents, hooks, steering files and scheduled tasks were not used. One empty stray file created by a wrong relative path was removed at once (it was not in the pre-state list). No Gemini call, no commit, no push.

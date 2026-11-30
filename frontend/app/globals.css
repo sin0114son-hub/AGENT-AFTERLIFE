@@ -1,30 +1,31 @@
-/* Hallmark · redesign: full · theme: Console graphite · scope: app · v2.0.0 */
-/* The experiment record leads; controls stay familiar and readable. */
+/* Hallmark · redesign: full · theme: Signal canvas · scope: app · v2.0.0 */
+/* A continuous canvas makes the policy boundary visible. */
 @layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 @import "tailwindcss";
 @import "@astryxdesign/core/astryx.css";
 
 :root {
-  --bg: #101619;
-  --surface: #1a2225;
-  --surface-2: #242e31;
-  --border: #718387;
-  --agent: #eec477;
-  --attack: #ff9b99;
-  --defense: #82d7b0;
-  --warning: #f0cc87;
-  --text: #eef2ef;
-  --text-muted: #b8c6c5;
-  --text-dim: #c9d5d3;
-  --ink-on-accent: #101619;
-  --defense-tint: rgba(130, 215, 176, .06);
-  --defense-tint-strong: rgba(130, 215, 176, .16);
-  --defense-edge: rgba(130, 215, 176, .5);
-  --attack-tint: rgba(255, 155, 153, .06);
-  --attack-tint-strong: rgba(255, 155, 153, .14);
-  --attack-edge: rgba(255, 155, 153, .5);
-  --warning-tint: rgba(240, 204, 135, .12);
+  --bg: #eff2e9;
+  --surface: #e3ebe4;
+  --surface-2: #f9faf4;
+  --border: #688177;
+  --agent: #18584d;
+  --attack: #912d25;
+  --defense: #126455;
+  --warning: #745517;
+  --text: #182f2b;
+  --text-muted: #3e5850;
+  --text-dim: #304941;
+  --ink-on-accent: #fbfcf6;
+  --defense-tint: #e1ece3;
+  --defense-tint-strong: #cce2d5;
+  --defense-edge: #497f6f;
+  --attack-tint: #f5e8df;
+  --attack-tint-strong: #f2d8cd;
+  --attack-edge: #a96355;
+  --warning-tint: #f2e8d0;
   --font-body: system-ui, sans-serif;
+  --font-display: "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 * {
@@ -195,6 +196,7 @@ button:active:not(:disabled), a:active { filter: brightness(.9); }
 .action.primary { background: var(--agent); border-color: var(--agent); color: var(--ink-on-accent) !important; font-weight: 700; }
 .action.danger { background: transparent; border-color: var(--attack); color: var(--attack) !important; }
 .action.toggle { flex: 1; background: transparent; color: var(--text-dim) !important; }
+.action.toggle.input-condition[aria-pressed="true"] { background: var(--agent); border-color: var(--agent); color: var(--ink-on-accent) !important; font-weight: 700; }
 .action.toggle[aria-pressed="true"].defended { border-color: var(--defense); background: var(--defense-tint-strong); color: var(--defense) !important; }
 .action.toggle[aria-pressed="true"].undefended { border-color: var(--attack); background: var(--attack-tint-strong); color: var(--attack) !important; }
 .action:disabled { cursor: not-allowed; }
@@ -221,18 +223,24 @@ button:active:not(:disabled), a:active { filter: brightness(.9); }
 .graph-panel summary { font-weight: 700; cursor: pointer; padding-block: .6rem; }
 .graph-panel summary h2 { display: inline; }
 .graph-panel details > p { margin-top: .25rem; }
-.graph-frame { height: 540px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); margin-top: .75rem; }
+.graph-frame { height: var(--graph-h, 540px); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); margin-top: .75rem; }
 .graph-loading { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); font-size: .875rem; }
 .graph-node { display: grid; align-content: center; width: 100%; height: 100%; text-align: left; padding: .35rem .65rem; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface-2); font-size: .8125rem; line-height: 1.35; overflow-wrap: anywhere; }
 button.graph-node { pointer-events: auto; cursor: pointer; }
 .graph-node[data-kind="TOOL_CALL_DENIED"], .graph-node[data-kind="RUN_ERROR"] { border-color: var(--attack); }
 .graph-node[data-executed-event-id] { border-color: var(--defense); }
-.graph-node[data-kind="INJECTION_DETECTED"] { border-color: var(--warning); }
+.graph-node[data-kind="INJECTION_DETECTED"] { border-color: var(--warning); border-style: dashed; }
+.graph-node[data-kind="TOOL_CALL_DENIED"] { border-width: 3px; border-style: double; }
+.graph-node > span { display: block; color: var(--text-dim); }
+.graph-node > strong { display: block; }
+.graph-zone { display: flex; align-items: center; height: 100%; padding: 0 .65rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); font-size: .8125rem; }
+.graph-rowlabel { display: flex; align-items: center; height: 100%; color: var(--text-muted); font-size: .75rem; white-space: nowrap; }
 .audit-workspace button[aria-pressed="true"] { border-color: var(--agent); box-shadow: inset 3px 0 var(--agent); }
 .audit-workspace button:focus-visible { outline-offset: 2px; }
 .graph-frame .react-flow__handle { opacity: 0; pointer-events: none; }
-.graph-frame .react-flow__edge.context-edge path.react-flow__edge-path { stroke: var(--text-muted); stroke-dasharray: 4 4; }
-.graph-frame .react-flow__edge.execution-edge path.react-flow__edge-path { stroke: var(--defense); }
+.graph-frame .react-flow__edge.ref-edge path.react-flow__edge-path { stroke: var(--text); stroke-width: 1.5; }
+.graph-frame .react-flow__edge.execution-edge path.react-flow__edge-path { stroke: var(--defense); stroke-width: 3; }
+.graph-frame .react-flow__arrowhead polyline { stroke: var(--text); fill: var(--text); }
 .graph-controls { position: absolute; bottom: .5rem; right: .5rem; display: flex; gap: .35rem; z-index: 5; }
 .graph-controls .action { min-width: 44px; padding-inline: .6rem; }
 .scroll-table tr.audit-target { background: var(--warning-tint); outline: 2px solid var(--agent); outline-offset: -2px; }
@@ -243,7 +251,7 @@ button.graph-node { pointer-events: auto; cursor: pointer; }
   .graph-frame *, .graph-frame *::before, .graph-frame *::after { animation: none !important; transition: none !important; }
 }
 .scroll-hint { color: var(--warning); font-size: .8125rem; margin: .5rem 0 .25rem; }
-.scroll-table { border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; max-width: 100%; }
+.scroll-table { position: relative; border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; max-width: 100%; } /* relative: visually hidden text inside a cell must be clipped with the table, not widen the page */
 .scroll-table table { font-variant-numeric: tabular-nums; width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .8125rem; }
 .scroll-table th, .scroll-table td { padding: .5rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .scroll-table thead th { background: var(--surface-2); color: var(--text-muted); font-weight: 700; }
@@ -256,7 +264,7 @@ button.graph-node { pointer-events: auto; cursor: pointer; }
 @media (max-width: 640px) {
   .lab-page { padding: 1rem; }
   .panel { padding: .875rem; }
-  .graph-frame { height: 390px; }
+  .graph-frame { height: min(var(--graph-h, 390px), 390px); }
   .decision-card dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .button-pair.wrap .action { white-space: normal; flex: 1 1 100%; }
 }
@@ -273,3 +281,112 @@ button.graph-node { pointer-events: auto; cursor: pointer; }
 .tm-side[data-decision="TOOL_CALL_DENIED"] .decision-card { border: 3px double var(--attack); }
 .time-machine .lead { margin-bottom: .875rem; }
 .time-machine .input-row { margin-bottom: .75rem; }
+
+.record-overview { display: grid; gap: 1rem; align-items: start; }
+.record-overview > * { min-width: 0; }
+.record-overview details, .time-machine details { margin-block: .75rem; }
+.record-overview summary, .time-machine summary { cursor: pointer; }
+.run-finding { border-top: 3px solid var(--agent); }
+.run-finding h2 { font-size: 1.5rem; line-height: 1.2; }
+.run-finding .run-id { display: block; overflow-wrap: anywhere; }
+@media (min-width: 960px) {
+  .record-overview { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
+}
+
+::selection { background: var(--defense-tint-strong); color: var(--text); }
+.site-nav { background: var(--bg); }
+.site-links a { white-space: nowrap; }
+.site-name, .home h1, .lab-page h1, .experiment-page h1 { font-family: var(--font-display); }
+.site-name { font-size: 1.35rem; }
+.lab-page h1, .experiment-page h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.12; text-wrap: balance; }
+.home-intro { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(2rem, 5vw, 5rem); }
+.home-signal { margin: 0; padding: 1.2rem 0; border-block: 1px solid var(--border); }
+.home-signal h2 { font-weight: 700; }
+.home-signal svg { display: block; width: 100%; color: var(--text); }
+.home-signal svg text { fill: var(--text); font-size: 15px; }
+.home-signal svg circle { fill: var(--surface-2); stroke: var(--agent); stroke-width: 2; }
+.home-signal svg path { fill: none; stroke-linecap: round; }
+.sample-boundary { stroke: var(--border); stroke-dasharray: 3 6; stroke-width: 2; }
+.sample-allow { stroke: var(--defense); stroke-width: 3; }
+.sample-deny { stroke: var(--attack); stroke-width: 3; }
+.home-signal > p { font-size: .85rem; color: var(--text-muted); }
+.lab-page .panel, .experiment-section { border-radius: 0; }
+.lab-page .graph-panel { border: 0; padding: 0; background: var(--bg); }
+.graph-frame { background: var(--surface); border-radius: 0; }
+.graph-frame .react-flow__viewport-portal { z-index: -1; }
+.signal-boundary { position: absolute; border-left: 2px dashed var(--border); pointer-events: none; }
+.graph-zone { justify-content: center; padding: 0; background: var(--surface); border: 0; border-radius: 0; color: var(--text-muted); }
+.graph-node, .graph-node[data-kind="TOOL_CALL_DENIED"] {
+  display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 0; border: 0;
+  border-radius: .25rem; background: transparent; text-align: center;
+}
+.graph-node .signal-glyph {
+  display: grid; place-items: center; position: relative; z-index: 1;
+  width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%;
+  border: 2px solid var(--agent); color: var(--agent); background: var(--surface-2);
+}
+.signal-glyph svg { width: 21px; height: 21px; }
+.graph-node[data-zone="proposal"] .signal-glyph { width: 31px; height: 31px; margin-top: 4px; border-style: double; border-width: 4px; }
+.graph-node[data-zone="policy"] .signal-glyph { border-width: 3px; }
+.graph-node[data-kind="TOOL_CALL_DENIED"] .signal-glyph { color: var(--attack); border-color: var(--attack); border-style: double; border-width: 5px; }
+.graph-node[data-executed-event-id] .signal-glyph { color: var(--defense); border-radius: 20%; border-color: var(--defense); }
+.graph-node[data-zone="other"] { flex-direction: row; }
+.graph-node[data-zone="other"] .signal-glyph { width: 11px; height: 11px; }
+.graph-node[data-zone="other"] .signal-glyph svg { display: none; }
+.signal-copy { min-width: 0; background: var(--surface); padding: .2rem .35rem; }
+.signal-copy strong, .signal-copy > span { display: block; }
+.graph-node[aria-pressed="true"] .signal-copy { text-decoration: underline; }
+.graph-node[data-latest="true"] .signal-glyph { animation: signal-arrival .45s ease-out; }
+@keyframes signal-arrival { from { transform: scale(1.2); } to { transform: scale(1); } }
+.graph-frame .react-flow__edge.ref-edge path.react-flow__edge-path { stroke: var(--agent); stroke-width: 2.5; }
+.graph-frame .react-flow__edge.execution-edge path.react-flow__edge-path { stroke: var(--defense); stroke-width: 5; }
+.comparison-label { font-size: .8rem; margin: .35rem 0 0; }
+.comparison-signal { display: grid; align-items: center; grid-template-columns: 1fr 1fr 1fr; height: 1.45rem; color: var(--agent); }
+.comparison-signal > span { position: relative; }
+.comparison-signal > span::before { content: ""; position: absolute; z-index: 1; left: 0; top: -.35rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--surface-2); border: 2px solid currentColor; }
+.comparison-signal > span::after { content: ""; position: absolute; width: 100%; border-top: 2px solid currentColor; }
+.comparison-signal .comparison-output::after, .comparison-signal[data-outcome="TOOL_CALL_DENIED"] .comparison-gate::after { display: none; }
+.comparison-signal[data-outcome="TOOL_CALL_DENIED"] .comparison-output, .comparison-signal[data-linked="false"] .comparison-terminal { visibility: hidden; }
+.comparison-signal[data-outcome="TOOL_CALL_DENIED"] .comparison-gate { color: var(--attack); }
+.comparison-signal[data-outcome="TOOL_CALL_DENIED"] .comparison-gate::before { border-radius: 0; transform: rotate(45deg); }
+.tm-side .decision-card { background: var(--surface-2); }
+.evidence-page .scroll-table table { min-width: 66rem; }
+.evidence-page .scroll-table th { overflow-wrap: normal; }
+.experiment-modes [role="radio"]:not([aria-checked="true"]),
+.experiment-modes [role="radio"]:not([aria-checked="true"]) * { color: var(--text-muted); }
+.experiment-modes [role="radiogroup"] { display: flex; flex-wrap: wrap; max-width: 100%; }
+.experiment-modes [role="radio"] { min-height: 44px; max-width: 100%; }
+.experiment-modes [role="radio"] [data-astryx-segment-title] { white-space: normal; }
+@media (max-width: 800px) { .home-intro { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 540px) {
+  .experiment-modes [role="radiogroup"] { flex-direction: column; align-items: stretch; }
+  .home, .experiment-page { padding-inline: 1.125rem; }
+}
+@media (forced-colors: active) {
+  .graph-frame .react-flow__edge.ref-edge path.react-flow__edge-path,
+  .graph-frame .react-flow__edge.execution-edge path.react-flow__edge-path { stroke: CanvasText; }
+}
+
+/* Four-run comparison */
+.mx-source { font-size: .875rem; margin: .25rem 0 1rem; max-width: 70ch; }
+.mx-question { padding: .75rem 0; border-top: 1px solid var(--border); }
+.mx-question h3 { font-size: 1rem; margin: 0 0 .35rem; }
+.mx-question ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.mx-question li p { margin: 0 0 .15rem; }
+.mx-question ul.mx-links, .mx-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: 0; padding: 0; font-size: .8125rem; }
+.mx-links a { display: inline-block; padding: .25rem 0; min-height: 24px; text-decoration: underline; }
+.mx-undetermined { color: var(--warning); }
+.mx-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mx-table th, .mx-table td { padding: .75rem; border: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.mx-table td dl { margin: 0 0 .5rem; display: grid; gap: .35rem; }
+.mx-table td dl div { display: grid; gap: .1rem; }
+.mx-table td dt { font-family: var(--font-mono, ui-monospace, monospace); font-size: .75rem; color: var(--text-muted); }
+.mx-table td dd { margin: 0; font-weight: 600; }
+.mx-table td a { display: inline-block; padding: .35rem 0; text-decoration: underline; }
+.mx-table td p { margin: 0 0 .35rem; }
+.mx-table td[data-state="READY"] { background: transparent; }
+.mx-table td:not([data-state="READY"]) { background: var(--warning-tint); }
+@media (min-width: 1100px) { .mx-answers { padding-bottom: .5rem; } }
+
+/* Links inside the comparison summary sit in running text: underline them so colour is not the only cue. */
+.tm-summary a { text-decoration: underline; text-underline-offset: .15em; }

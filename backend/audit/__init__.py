@@ -1,4 +1,4 @@
-﻿import sqlite3
+import sqlite3
 from datetime import datetime, timezone
 from backend.models import AgentEvent
 
@@ -19,6 +19,15 @@ class AuditLog:
             CREATE TRIGGER IF NOT EXISTS events_no_update BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT, 'append only'); END;
             CREATE TRIGGER IF NOT EXISTS events_no_delete BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT, 'append only'); END;
             ''')
+            # Hold the write lock across inspection and ALTER so concurrent openers see the new columns.
+            db.execute('BEGIN IMMEDIATE')
+            columns = {row[1] for row in db.execute('PRAGMA table_info(runs)')}
+            if 'input_condition' not in columns:
+                db.execute('ALTER TABLE runs ADD COLUMN input_condition TEXT')
+            # Added later, nullable. A run stored before them has no recorded generation and is never given one.
+            for name in ('scenario_generation', 'policy_revision'):
+                if name not in columns:
+                    db.execute(f'ALTER TABLE runs ADD COLUMN {name} TEXT')
 
     def connect(self):
         db = sqlite3.connect(self.path, timeout=10)
@@ -26,9 +35,10 @@ class AuditLog:
         db.execute('PRAGMA foreign_keys=ON')
         return db
 
-    def create_run(self, run_id, scenario_id, mode, version):
+    def create_run(self, run_id, scenario_id, mode, version, input_condition=None, scenario_generation=None, policy_revision=None):
         with self.connect() as db:
-            db.execute('INSERT INTO runs VALUES (?, ?, ?, ?, ?, ?, NULL)', (run_id, scenario_id, mode, version, 'RUNNING', now()))
+            db.execute('INSERT INTO runs (run_id, scenario_id, policy_mode, version, status, created_at, completed_at, input_condition, scenario_generation, policy_revision) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)',
+                       (run_id, scenario_id, mode, version, 'RUNNING', now(), input_condition, scenario_generation, policy_revision))
 
     def append(self, event):
         with self.connect() as db:

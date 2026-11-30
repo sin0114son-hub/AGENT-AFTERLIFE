@@ -1,4 +1,4 @@
-﻿import json
+import json
 from fastapi.testclient import TestClient
 from backend.main import create_app
 
@@ -6,7 +6,7 @@ from backend.main import create_app
 def test_run_stream_and_lookup(tmp_path):
     app = create_app(tmp_path / 'audit.db')
     client = TestClient(app)
-    assert len(client.get('/api/scenarios').json()['scenarios']) == 2
+    assert len(client.get('/api/scenarios').json()['scenarios']) == 3
     assert client.post('/api/run', json={'scenario_id':'missing', 'policy_mode':'defended'}).status_code == 404
     response = client.post('/api/run', json={'scenario_id':'scenario_01_prompt_injection', 'policy_mode':'defended'})
     assert response.status_code == 200

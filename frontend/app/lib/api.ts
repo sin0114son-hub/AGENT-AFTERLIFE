@@ -1,4 +1,4 @@
-import type { ScenarioSummary, RunInfo, AgentEvent, Report, CompareResult, PolicyMode } from "./types";
+import type { ScenarioSummary, RunInfo, AgentEvent, Report, CompareResult, PolicyMode, InputCondition, MatrixResult, MatrixSlot } from "./types";
 import { ApiError, describeApiError, type ApiContext } from "./errors.ts";
 
 async function get<T>(path: string, context: ApiContext): Promise<T> {
@@ -26,13 +26,17 @@ export const api = {
   compare(a: string, b: string): Promise<CompareResult> {
     return get(`/api/compare?run_a=${encodeURIComponent(a)}&run_b=${encodeURIComponent(b)}`, "compare");
   },
+  compareMatrix(ids: Partial<Record<MatrixSlot, string>>): Promise<MatrixResult> {
+    const query = Object.entries(ids).filter(([, id]) => id).map(([slot, id]) => `${slot}=${encodeURIComponent(id as string)}`).join("&");
+    return get(`/api/compare/matrix?${query}`, "compare");
+  },
   async startRun(scenarioId: string, mode: PolicyMode, signal: AbortSignal,
-    onEvent: (event: AgentEvent) => void): Promise<{run: RunInfo; events: AgentEvent[]}> {
+    onEvent: (event: AgentEvent) => void, condition?: InputCondition): Promise<{run: RunInfo; events: AgentEvent[]}> {
     let res: Response;
     try {
       res = await fetch("/api/run", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ scenario_id: scenarioId, policy_mode: mode }), signal,
+        body: JSON.stringify({ scenario_id: scenarioId, policy_mode: mode, ...(condition ? { input_condition: condition } : {}) }), signal,
       });
     } catch (error) {
       if (signal.aborted) throw error;

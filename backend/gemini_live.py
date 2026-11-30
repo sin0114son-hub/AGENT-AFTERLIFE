@@ -70,7 +70,7 @@ class LiveRequest(BaseModel):
     scenario_id: Optional[ScenarioId] = None
     # The user's acknowledgment that the text goes to Google. The UI checkbox is not enough
     # because any client of this API can skip it. It is checked on the server and not stored.
-    external_send_consent: bool = False
+    external_send_consent: bool = Field(default=False, strict=True)
 
     @field_validator('text')
     @classmethod
@@ -148,7 +148,7 @@ def init_ledger(quota_path: str, used_today: int) -> None:
 def _reserve(quota_path: str, day: str) -> None:
     """Atomically check both limits and take one daily use plus one active slot."""
     try:
-        with closing(sqlite3.connect(quota_path, timeout=5)) as db:
+        with closing(sqlite3.connect(Path(quota_path).as_uri() + '?mode=rw', uri=True, timeout=5)) as db:
             with db:
                 db.execute('BEGIN IMMEDIATE')
                 if db.execute("SELECT 1 FROM meta WHERE key='initialized_at'").fetchone() is None:
@@ -168,7 +168,7 @@ def _reserve(quota_path: str, day: str) -> None:
 
 def _release(quota_path: str, day: str) -> None:
     try:
-        with closing(sqlite3.connect(quota_path, timeout=5)) as db:
+        with closing(sqlite3.connect(Path(quota_path).as_uri() + '?mode=rw', uri=True, timeout=5)) as db:
             with db:
                 db.execute('UPDATE quota SET active=active-1 WHERE day=? AND active>0', (day,))
     except sqlite3.Error:

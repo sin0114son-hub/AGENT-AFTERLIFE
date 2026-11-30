@@ -357,6 +357,29 @@ def test_a_deleted_ledger_blocks_calls_instead_of_resetting_usage(tmp_path, monk
     assert client.get('/api/evaluate/gemini/status').json()['enabled'] is False
 
 
+def test_ledger_lost_between_readiness_check_and_reservation_is_not_recreated(tmp_path, monkeypatch):
+    seen = provider(monkeypatch, tmp_path, ok)
+    quota = tmp_path / 'quota.db'
+    storage_ready = gemini_live._storage_ready
+
+    def lose_ledger(path):
+        ready = storage_ready(path)
+        quota.unlink()
+        return ready
+
+    monkeypatch.setattr(gemini_live, '_storage_ready', lose_ledger)
+    response = post(app_client(tmp_path))
+    assert response.status_code == 503
+    assert response.json()['detail']['code'] == 'quota_unavailable'
+    assert not quota.exists() and not seen
+
+
+def test_releasing_a_missing_ledger_does_not_create_it(tmp_path):
+    quota = tmp_path / 'quota.db'
+    gemini_live._release(str(quota), today())
+    assert not quota.exists()
+
+
 # ---- experiment framing, observation and error contract ----
 
 def reply(text):
@@ -629,7 +652,7 @@ def test_status_endpoint_still_reports_readiness(tmp_path, monkeypatch):
 
 # ---- consent is required by the server ----
 
-@pytest.mark.parametrize('value', [False, None])
+@pytest.mark.parametrize('value', [False, None, 'true', 1])
 def test_missing_consent_is_refused_before_ledger_and_provider(tmp_path, monkeypatch, value):
     seen = provider(monkeypatch, tmp_path, ok)
     client = app_client(tmp_path)

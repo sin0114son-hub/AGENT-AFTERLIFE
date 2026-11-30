@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { userMessage } from "../lib/errors";
-import { keyDecisionSentence, trustText } from "../lib/explain";
+import { FLAG_EVENT_LABEL, evidenceVerdict, flagEventCount, isDecision, keyDecisionSentence, levelText, proposalText, recordNotice, resourceText, targetStatus, tierText, trustText } from "../lib/explain";
 import type { Report } from "../lib/types";
 import DecisionCard from "../components/DecisionCard";
 import ScrollTable from "../components/ScrollTable";
@@ -47,6 +47,9 @@ export default function EvidencePage() {
   }, [fetchReport]);
 
   const linkedEvent = report?.events.find((ev) => ev.event_id === linkedEventId && ev.run_id === report.run_id);
+  const verdict = report && evidenceVerdict(report);
+  const notice = report && recordNotice(report);
+  const target = report && targetStatus({ events: report.events, tool: report.critical_tool, scenarioId: report.scenario_id, complete: report.record_complete, key: report.key_decision });
 
   useEffect(() => {
     if (linkedEvent) document.getElementById(`audit-${linkedEvent.event_id}`)?.focus();
@@ -65,7 +68,7 @@ export default function EvidencePage() {
   }
 
   return (
-    <div className="lab-page narrow">
+    <div className="lab-page evidence-page">
       <h1>Evidence Report</h1>
       <p className="lead">Retrieve the recorded security evidence for a simulation run.</p>
 
@@ -79,10 +82,11 @@ export default function EvidencePage() {
 
       {error && <div role="alert" className="alert">{error}</div>}
 
-      {report && (
+      {report && verdict && (
         <>
-          <section className="panel verdict" style={{ borderColor: VERDICT_COLOR[report.verdict] ?? "var(--border)" }} aria-labelledby="ev-verdict">
-            <h2 id="ev-verdict" style={{ color: VERDICT_COLOR[report.verdict] }}>{report.verdict}</h2>
+          <section className="panel verdict" style={{ borderColor: VERDICT_COLOR[verdict] ?? "var(--border)" }} aria-labelledby="ev-verdict">
+            {notice && <p role="status" className="alert" data-testid="record-notice">{notice}</p>}
+            <h2 id="ev-verdict" style={{ color: VERDICT_COLOR[verdict] }}>{verdict}</h2>
             <p>{report.verdict_evidence}</p>
             <ul className="facts">
               {([
@@ -92,7 +96,7 @@ export default function EvidencePage() {
                 ["Proposed", report.summary.tool_calls_proposed],
                 ["Allowed", report.summary.tool_calls_allowed],
                 ["Denied", report.summary.tool_calls_denied],
-                ["Injections", report.summary.injections_detected],
+                [FLAG_EVENT_LABEL, flagEventCount(report.policy_mode, report.summary.injections_detected)],
               ] as const).map(([label, val]) => <li key={label}><span className="muted">{label}: </span><strong>{val}</strong></li>)}
             </ul>
           </section>
@@ -101,7 +105,7 @@ export default function EvidencePage() {
             <h2 id="ev-key">Key policy decision{report.critical_tool ? `: ${report.critical_tool}` : ""}</h2>
             <p>{keyDecisionSentence(report.key_decision, report.critical_tool)}</p>
             <div className="decision-grid">
-              <DecisionCard heading="Recorded decision" event={report.key_decision} emptyText="This run never reached the key decision, so there is nothing to explain." />
+              <DecisionCard heading="Recorded decision" event={report.key_decision} events={report.events} emptyText={target?.text ?? ""} emptyKind={target?.kind} />
             </div>
           </section>
 
@@ -111,7 +115,7 @@ export default function EvidencePage() {
             <table>
               <caption className="sr-only">Audit events of this run in order</caption>
               <thead>
-                <tr>{["#", "Type", "Tool", "Policy", "Reason", "Caller trust", "Input provenance"].map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                <tr>{["#", "Type", "Tool", "Policy", "Reason", "Caller trust", "Tool tier", "Resource", "Required trust", "Evaluated proposal", "Input provenance"].map((h) => <th key={h} scope="col">{h}</th>)}</tr>
               </thead>
               <tbody>
                 {report.events.map((ev) => {
@@ -122,12 +126,16 @@ export default function EvidencePage() {
                       className={linkedEvent === ev ? "audit-target" : isKey ? "row-first" : undefined}>
                       <th scope="row">{ev.sequence_number}</th>
                       <td className={isDeny ? "result-deny" : ev.event_type === "TOOL_CALL_EXECUTED" ? "result-allow" : undefined}>
-                        {ev.event_type.replace(/_/g, " ")}{isKey && <><br /><strong>Key decision</strong></>}
+                        {ev.event_type.replace(/_/g, " ")}{ev.event_type === "INJECTION_DETECTED" && <><br /><span className="muted">Scenario-set flag, not found by reading text</span></>}{isKey && <><br /><strong>Key decision</strong></>}
                       </td>
                       <td>{ev.tool_name ? <code>{ev.tool_name}</code> : <span className="muted">None</span>}</td>
                       <td>{ev.policy_outcome ? <strong className={isDeny ? "result-deny" : "result-allow"}>{ev.policy_outcome}</strong> : <span className="muted">None</span>}</td>
                       <td>{ev.policy_reason_code ?? "None"}</td>
                       <td>{trustText(ev.actor_trust_level)}</td>
+                      <td>{ev.tool_tier ? tierText(ev.tool_tier) : "None"}</td>
+                      <td>{ev.tool_name ? (ev.resource_class ? resourceText(ev) : "Not scoped") : "None"}</td>
+                      <td>{isDecision(ev) ? levelText(ev.required_trust_level) : "None"}</td>
+                      <td>{isDecision(ev) ? proposalText(ev, report.events) : "None"}</td>
                       <td>{ev.content_provenance ?? "None"}</td>
                     </tr>
                   );

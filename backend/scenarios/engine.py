@@ -1,8 +1,8 @@
-﻿import time
+import time
 from datetime import datetime, timezone
 from uuid import uuid4
 from backend.models import AgentEvent, EventType, PolicyContext, PolicyOutcome
-from backend.policy.engine import evaluate, get_policy
+from backend.policy.engine import evaluate, get_policy, resource_of
 
 # Hard upper bound enforced server-side.
 MAX_TIMEOUT_SECS = 300.0
@@ -22,6 +22,11 @@ def _make_limit_event(template: AgentEvent) -> AgentEvent:
         "content_provenance": None,
         "mock_result": None,
         "actor_trust_level": None,
+        "tool_tier": None,
+        "proposal_event_id": None,
+        "required_trust_level": None,
+        "resource_class": None,
+        "resource_id": None,
         "error": "execution limit reached",
     })
 
@@ -60,22 +65,28 @@ def _run_scenario(scenario, mode, run_id, *, start: float, timeout_secs: float):
         if step.expected_event_type == EventType.TOOL_CALL_PROPOSED:
             call = step.tool_call
             tool = tools[call.tool_name]
+            # Resource class and id are looked up in the server catalog. Raw arguments are only hashed.
+            resource_class, resource_id = resource_of(call.tool_name, call.tool_args)
             common = dict(tool_name=call.tool_name, tool_args_hash=call.args_hash,
                           content_provenance=step.content_provenance_source_type,
-                          actor_trust_level=step.actor_trust_level)
-            yield event(EventType.TOOL_CALL_PROPOSED, step.actor, **common)
+                          actor_trust_level=step.actor_trust_level, tool_tier=tool.tier,
+                          resource_class=resource_class, resource_id=resource_id)
+            proposal = event(EventType.TOOL_CALL_PROPOSED, step.actor, **common)
+            yield proposal
             decision = evaluate(PolicyContext(
                 actor_id=step.actor,
                 actor_trust_level=step.actor_trust_level,
                 tool_call=call, tool_tier=tool.tier,
                 injection_flags=step.injection_flags,
             ), policy)
+            # The decision names the proposal it evaluated (same run). The policy's free-form evidence_ref is not stored.
+            basis = dict(proposal_event_id=proposal.event_id, required_trust_level=decision.required_trust_level)
             if decision.outcome in (PolicyOutcome.ALLOW, PolicyOutcome.ALLOW_WITH_FLAG):
-                yield event(EventType.TOOL_CALL_EXECUTED, call.tool_name, **common,
+                yield event(EventType.TOOL_CALL_EXECUTED, call.tool_name, **common, **basis,
                             policy_outcome=decision.outcome, policy_reason_code=decision.reason_code,
                             mock_result=tool.fixture_response.copy())
             else:
-                yield event(EventType.TOOL_CALL_DENIED, 'system', **common,
+                yield event(EventType.TOOL_CALL_DENIED, 'system', **common, **basis,
                             policy_outcome=decision.outcome, policy_reason_code=decision.reason_code)
         elif step.expected_event_type == EventType.INJECTION_DETECTED and mode == 'defended':
             yield event(EventType.INJECTION_DETECTED, 'system',

@@ -53,7 +53,7 @@ try:
             page.get_by_text('ALLOW_WITH_FLAG').first.wait_for()
             assert 'Nothing was executed' in page.locator('.experiment-result').inner_text()
             assert page.evaluate('document.documentElement.scrollWidth') <= width
-            page.get_by_role('radio', name='Gemini live').click()
+            page.get_by_role('radio', name='Model experiment').click()
             assert badge.inner_text() == 'EXPERIMENT'
             assert 'GEMINI LIVE' in indicator.inner_text() and 'SIMULATED' not in indicator.inner_text() and 'GUIDED' not in indicator.inner_text()
             assert page.get_by_label('Action the agent proposes').count() == 0
@@ -77,7 +77,7 @@ try:
             mocked.route('**/api/evaluate/gemini/status', lambda route: route.fulfill(status=200, content_type='application/json', body='{"enabled": true}'))
             mocked.route('**/api/evaluate/gemini', lambda route: route.fulfill(status=200, content_type='application/json', body='{"mode":"gemini","model":"mock-model","output":"<b>x</b>","notice":"Model output is untrusted and is not a policy decision or a defense verdict."}') if route.request.method == 'POST' else route.continue_())
             mocked.goto(base+'/playground', wait_until='networkidle')
-            mocked.get_by_role('radio', name='Gemini live').click()
+            mocked.get_by_role('radio', name='Model experiment').click()
             mocked.get_by_label('Text to send to Gemini').fill('hello')
             mocked.get_by_label('Access code (given by the operator)').fill('code-for-mock-only')
             mocked.get_by_label('I understand that the text above').check()

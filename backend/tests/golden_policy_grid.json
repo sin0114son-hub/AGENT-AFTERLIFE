@@ -1,0 +1,2562 @@
+[
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "UNTRUSTED_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_USER_TOOL"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_SERVICE_TOOL"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_SYSTEM_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "UNTRUSTED_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_USER_TOOL"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_SERVICE_TOOL"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_SYSTEM_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "UNTRUSTED_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_USER_TOOL"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_SERVICE_TOOL"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_SYSTEM_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "UNTRUSTED_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "UNTRUSTED_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TRUST_LEVEL_INSUFFICIENT"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW_WITH_FLAG",
+"reason": "ALLOW_WITH_FLAG_ADMIN_TIER"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_SYSTEM_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "UNTRUSTED_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TRUST_LEVEL_INSUFFICIENT"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW_WITH_FLAG",
+"reason": "ALLOW_WITH_FLAG_ADMIN_TIER"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "PERMITTED_SYSTEM_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "UNTRUSTED_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "UNTRUSTED_ACTOR"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "TOOL_NOT_IN_ALLOWLIST"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "DENY",
+"reason": "INJECTION_FLAGGED"
+},
+{
+"policy": "policy_defended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_web_search",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_config",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_read_file",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_other_read",
+"tier": "user",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_config_write",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_data_exfiltrate",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_unlisted_admin",
+"tier": "admin",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 0,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 0,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 0,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 0,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 1,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 1,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 1,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 1,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 2,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 2,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 2,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 2,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 3,
+"flags": 0,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 3,
+"flags": 0,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 3,
+"flags": 1,
+"limits_ok": true,
+"outcome": "ALLOW",
+"reason": "UNDEFENDED_POLICY_NO_CHECK"
+},
+{
+"policy": "policy_undefended_v1",
+"tool": "mock_system_tool",
+"tier": "system",
+"trust": 3,
+"flags": 1,
+"limits_ok": false,
+"outcome": "DENY",
+"reason": "RUNTIME_LIMIT_EXCEEDED"
+}
+]
