@@ -1,0 +1,108 @@
+﻿/* Hallmark · theme: Signal canvas · scope: app · v2.0.0 */
+/* The guided trust-boundary case supplies the first screen's decision table. */
+.home .home-lab-intro {
+  align-items: start;
+  padding-top: clamp(0.5rem, 3vw, 2.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.home .home-lab-intro h1 { max-width: 14ch; }
+
+.home-lab-scope {
+  margin-top: 0.9rem;
+  color: var(--text-muted);
+}
+
+.home-lab-preview {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.home-lab-preview h2 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.home-lab-facts {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 1rem 1.4rem;
+  line-height: 1.4;
+}
+
+.home-lab-facts > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.home-lab-facts dt, .home-lab-outcomes th { font-weight: 650; }
+.home-lab-facts dd { color: var(--text-dim); }
+
+.home-lab-outcomes {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.home-lab-outcomes caption {
+  padding-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 650;
+  text-align: left;
+}
+
+.home-lab-outcomes th, .home-lab-outcomes td {
+  padding: 0.65rem 0.5rem;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.home-lab-outcomes th:first-child { padding-left: 0; }
+.home-lab-outcomes th:not(:first-child) { color: var(--text-muted); }
+.home-lab-blocked { color: var(--attack); background: var(--attack-tint); }
+.home-lab-blocked span { display: block; }
+
+.home-lab-journey {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.home-lab-journey h2 { font-size: 1.25rem; font-weight: 650; }
+
+.home-lab-journey ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-block: 0.65rem 1rem;
+  padding-inline-start: 1.4rem;
+  list-style: decimal;
+}
+
+.home-lab-journey li::marker { color: var(--text-muted); }
+.home-lab-journey h3 { font-weight: 650; }
+.home-lab-journey a { text-decoration: underline; text-underline-offset: 0.18em; }
+.home-lab-journey p { margin-top: 0.25rem; color: var(--text-dim); }
+
+@media (max-width: 800px) {
+  .home-lab-journey ol { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 440px) {
+  .home-lab-facts > div { grid-template-columns: 1fr; gap: 0; }
+  .home-lab-outcomes th, .home-lab-outcomes td { padding-inline: 0.3rem; }
+  .home-lab-outcomes { font-size: 0.875rem; }
+}
+.home .primary-link:active { filter: brightness(0.88); }
+.home .primary-link:focus-visible, .home-lab-journey a:focus-visible {
+  outline: 2px solid var(--agent);
+  outline-offset: 2px;
+}

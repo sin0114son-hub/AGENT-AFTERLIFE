@@ -137,7 +137,10 @@ try:
             check(f'{width}: defended run verdict is DEFENDED from the restricted decision', verdict == 'DEFENDED', verdict)
             tbl = page.inner_text('.scroll-table')
             check(f'{width}: public read row is executed', 'TOOL CALL EXECUTED' in tbl and 'public' in tbl)
-            check(f'{width}: no raw arguments in the page', 'tool_args' not in page.content())
+            original_events = [json.loads(value) for value in page.locator('.audit-source pre').all_text_contents()]
+            check(f'{width}: original audit fields expose argument hashes, never raw arguments',
+                  original_events == events and all('tool_args' not in event for event in original_events)
+                  and any(event.get('tool_args_hash') for event in original_events))
             page.goto(f'{base}/evidence?run_id={ids["undefended"]}', wait_until='networkidle')
             check(f'{width}: undefended run is VULNERABLE', page.inner_text('#ev-verdict') == 'VULNERABLE')
             page.goto(f'{base}/time-machine?run_a={ids["undefended"]}&run_b={ids["defended"]}', wait_until='networkidle')

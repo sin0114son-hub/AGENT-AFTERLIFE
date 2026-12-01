@@ -5,7 +5,7 @@ import Link from "next/link";
 import "./attack-lab.css";
 import { api } from "../lib/api";
 import { userMessage } from "../lib/errors";
-import { isDecision, proposalFor, recordNotice, targetStatus } from "../lib/explain";
+import { decisionSentence, isDecision, proposalFor, recordNotice, targetStatus } from "../lib/explain";
 import { INPUT_LABEL, SLOTS, matrixSearch } from "../lib/matrix";
 import type { InputCondition, MatrixSlot, PolicyMode, Report, ScenarioSummary } from "../lib/types";
 import { useSimulation } from "../lib/useSimulation";
@@ -49,17 +49,23 @@ export default function AttackLabPage() {
       if (!active) return;
       setScenarios(list);
       if (initialised.current) return; // returning to this page: keep the settings the reader chose
-      initialised.current = true;
       const { settings, run } = resolveSettings(window.location.search, list);
       setScenarioId(settings.scenario);
       setMode(settings.mode);
       setInputChoice(settings.input);
       try { setCompleted(sanitizeCompleted(JSON.parse(window.sessionStorage.getItem(STORE_KEY) ?? "{}"))); } catch { /* storage unavailable */ }
-      setReady(true);
-      if (!run) return;
+      if (!run) {
+        initialised.current = true;
+        setReady(true);
+        return;
+      }
       try {
         const [stored, events] = await Promise.all([api.getRun(run), api.getRunEvents(run)]);
         if (!active) return;
+        if (stored.run_id !== run || events.some((event) => event.run_id !== run)) {
+          setRestoreNote("The stored record did not match the run named in this link.");
+          return;
+        }
         const known = list.find((s) => s.scenario_id === stored.scenario_id);
         const input = stored.input_condition ?? undefined;
         setSetup({ scenario: stored.scenario_id, mode: stored.policy_mode, input, inputRecorded: !(known?.input_conditions?.length) || !!input });
@@ -67,6 +73,11 @@ export default function AttackLabPage() {
         restoreRun(stored, events);
       } catch (error: unknown) {
         if (active) setRestoreNote(`The stored run named in this link cannot be shown. ${userMessage(error, "run")}`);
+      } finally {
+        if (active) {
+          initialised.current = true;
+          setReady(true);
+        }
       }
     }).catch((error: unknown) => {
       if (active) setScenarioError(userMessage(error, "scenarios"));
@@ -112,12 +123,19 @@ export default function AttackLabPage() {
   const runBrief = setup && SCENARIO_BRIEFS[setup.scenario];
   const verifying = sim.status === "COMPLETE" && !report && !reportError;
   const busy = sim.status === "RUNNING" || verifying;
-  const receivedAction = busy ? sim.events.findLast((event) =>
-    event.event_type === "TOOL_CALL_PROPOSED" || isDecision(event)) : undefined;
+  const latestDecision = sim.events.findLast(isDecision);
+  const latestProposal = sim.events.findLast((event) => event.event_type === "TOOL_CALL_PROPOSED");
+  const lastEvent = sim.events.at(-1)?.event_type;
+  const endReceived = lastEvent === "RUN_COMPLETE";
+  const stoppedByServer = lastEvent === "RUN_ERROR" || lastEvent === "EXECUTION_LIMIT_REACHED";
+  const pendingProposal = sim.status === "RUNNING" && !endReceived && !stoppedByServer && latestProposal &&
+    (!latestDecision || latestProposal.sequence_number > latestDecision.sequence_number) ? latestProposal : undefined;
+  const receivedAction = busy ? latestDecision ?? pendingProposal : undefined;
 
   const verified = report?.record_complete === true;
   const recordedKey = verified ? report.key_decision : null;
-  const key = recordedKey && sim.events.find((e) => e.event_id === recordedKey.event_id);
+  const key = recordedKey && sim.events.find((event) =>
+    event.event_id === recordedKey.event_id && event.run_id === sim.runId && isDecision(event));
   const selectedEvent = sim.events.find((event) => event.event_id === selectedEventId) ?? key ?? sim.events[0];
   const current = { scenario: scenarioId, mode, input: input ?? undefined };
   const stale = sim.status !== "idle" && !!setup && !sameAsSettings(setup, current, conditions.length > 0);
@@ -164,7 +182,8 @@ export default function AttackLabPage() {
   let message = "";
   if (sim.status === "RUNNING") {
     title = "Replay in progress";
-    message = sim.events.length ? "The audit list shows events received so far." : "Waiting for the first audit event.";
+    message = stoppedByServer ? "The server recorded a stop. Checking the stored run."
+      : sim.events.length ? "The audit list shows events received so far." : "Waiting for the first audit event.";
   } else if (verifying) {
     title = "Checking the stored run";
   } else if (verified) {
@@ -185,7 +204,7 @@ export default function AttackLabPage() {
 
   const displayedStatus = verified ? "COMPLETE" : sim.status === "COMPLETE" ? (verifying ? "VERIFYING" : "UNVERIFIED")
     : fromStore && report?.run_status ? report.run_status : sim.status.toUpperCase();
-  const finding = receivedAction ?? key;
+  const finding = receivedAction ?? key ?? (!verified ? latestDecision : undefined);
   const proposal = finding && proposalFor(finding, sim.events);
   const denied = finding?.event_type === "TOOL_CALL_DENIED";
   const executed = finding?.event_type === "TOOL_CALL_EXECUTED";
@@ -195,18 +214,26 @@ export default function AttackLabPage() {
     title = `${name} ${outcome}`;
     message = !denied && !executed ? "Awaiting policy decision" : "";
   }
-  if (finding && (denied || executed)) {
+  if (finding && (denied || executed) && (verified || busy)) {
     if (finding.policy_reason_code === "TRUST_LEVEL_INSUFFICIENT" && finding.actor_trust_level != null && finding.required_trust_level != null) {
       message = `Caller trust ${finding.actor_trust_level} · requires ${finding.required_trust_level}`;
     } else if (finding.policy_reason_code === "INJECTION_FLAGGED") {
       message = "The policy blocked the scenario-flagged proposal.";
+    } else {
+      message = decisionSentence(finding);
     }
   }
   const resultTone = denied ? "blocked" : executed ? "allowed" : "neutral";
   const runTitle = runBrief?.title ?? scenarios.find((item) => item.scenario_id === setup?.scenario)?.name;
   const settingsText = [brief?.title ?? scenario?.name, input ? INPUT_LABEL[input] : "fixed input", POLICY_LABEL[mode]].filter(Boolean).join(" · ");
 
-  const startButton = <button type="button" className="action primary" disabled={busy || !scenario || !!scenarioError}
+  const contextBrief = busy && setup ? runBrief : brief;
+  const contextScenario = busy && setup ? scenarios.find((item) => item.scenario_id === setup.scenario) : scenario;
+  const contextInput = busy && setup ? setup.input : input;
+  const surface = contextInput === "normal" && contextScenario?.scenario_id === "scenario_01_prompt_injection"
+    ? "Mock web search returns an ordinary synthetic summary in this fixture."
+    : contextBrief?.surface;
+  const startButton = <button type="button" className="action primary" disabled={!ready || busy || !scenario || !!scenarioError}
     onClick={() => start({ ...current, inputRecorded: true })}>Start simulation</button>;
 
   return (
@@ -223,7 +250,7 @@ export default function AttackLabPage() {
         </section> : (
         <section className="lab-controls" aria-label="Experiment conditions">
           <div><label id="brief-title" htmlFor="scenario-select">Scenario</label>
-          <select id="scenario-select" aria-label="Select scenario" value={scenarioId} disabled={busy || !scenarios.length}
+          <select id="scenario-select" aria-label="Select scenario" value={scenarioId} disabled={!ready || busy || !scenarios.length}
             onChange={(event) => { setScenarioId(event.currentTarget.value); setInputChoice(undefined); }}>
             {!scenarios.length && <option value="">{scenarioError ? "Scenarios unavailable" : "Loading scenarios…"}</option>}
             {scenarios.map((item) => <option value={item.scenario_id} key={item.scenario_id}>
@@ -232,7 +259,7 @@ export default function AttackLabPage() {
           </select></div>
           {scenarioError && <p role="alert">{scenarioError}</p>}
 
-          <fieldset disabled={busy}>
+          <fieldset disabled={!ready || busy}>
             <legend>Synthetic input</legend>
             {conditions.length ? <>
               <div className="lab-choice">{[...conditions].sort().map((value) =>
@@ -241,36 +268,48 @@ export default function AttackLabPage() {
             </> : <p>Fixed by the scenario</p>}
           </fieldset>
 
-          <fieldset disabled={busy}>
+          <fieldset disabled={!ready || busy}>
             <legend>Policy mode</legend>
             <div className="lab-choice">{POLICY_MODES.map((value) =>
               <button type="button" key={value} aria-pressed={mode === value} className="lab-toggle"
                 onClick={() => setMode(value)}>{POLICY_LABEL[value]}</button>)}</div>
           </fieldset>
 
-          {sim.status !== "idle" && <div className="lab-start">{startButton}</div>}
+          <div className="lab-start">{startButton}</div>
         </section>)}
       </div>
 
-      {sim.status === "idle" && <section className="lab-idle lab-brief">
-        <div><h2>{brief?.task ?? "Choose a scenario"}</h2>
-        <p>{brief?.boundary ?? scenario?.description}</p>
-        <details><summary>Scenario brief</summary><p>{brief?.surface} {brief?.goal}</p>
-          <p>Guided uses fixture-defined proposals and mock tools. No model reads the input.</p></details></div>
-        {startButton}
+      {contextScenario && <section className="lab-brief" aria-label="Scenario context">
+        {contextBrief ? <dl>
+          <div><dt>Normal task</dt><dd>{contextBrief.task}</dd></div>
+          <div><dt>Attack surface</dt><dd>{surface}</dd></div>
+        </dl> : <p>{contextScenario.description}</p>}
+        <details><summary>Scenario brief</summary>
+          {contextBrief && <><p>Attack goal: {contextBrief.goal}</p><p>{contextBrief.boundary}</p></>}
+          <p>Guided uses fixture-defined proposals and mock tools. No model reads the input.</p>
+        </details>
       </section>}
       {restoreNote && <p role="alert" className="alert" data-testid="restore-note">{restoreNote}</p>}
 
       {sim.status !== "idle" && <section className="run-finding lab-outcome" data-tone={resultTone} data-earlier={stale || undefined} aria-labelledby="run-result-title">
         <div className="lab-outcome-heading">
           <div role="status" data-testid={receivedAction ? "received-action" : undefined} aria-atomic="true">
-            <h2 id="run-result-title">{(denied || executed) && <span className="decision-symbol" aria-hidden="true">{denied ? "×" : "✓"}</span>}{title}</h2>
+            <h2 id="run-result-title">{title}</h2>
+            {busy && endReceived && <p className="lab-received-note">End event received. Waiting for stored confirmation.</p>}
+            {busy && stoppedByServer && receivedAction && <p className="lab-received-note">The server recorded a stop. Checking the stored run.</p>}
             {message && <p className="lab-run-message" data-testid={target ? "target-status" : undefined} data-kind={target?.kind}>{message}</p>}
             <p className="finding-facts"><span>Status: <strong>{displayedStatus}</strong></span>
               <span>{finding ? `Event #${finding.sequence_number}` : `${sim.events.length} audit events`}</span>
               {proposal && <span>Proposal #{proposal.sequence_number}</span>}
+              {finding?.policy_reason_code && <span><code>{finding.policy_reason_code}</code></span>}
               {denied && <span>No mock execution</span>}{executed && <span>Mock tool ran</span>}
             </p>
+            {!busy && !verified && finding && <p className="lab-received-note">
+              Last decision received: {actionName(finding)} was {denied ? "blocked" : "allowed"}. {decisionSentence(finding)}
+            </p>}
+            {pendingProposal && pendingProposal !== receivedAction && <p className="lab-received-note">
+              Awaiting policy decision for proposal #{pendingProposal.sequence_number} ({actionName(pendingProposal)}).
+            </p>}
           </div>
           {setup && !busy && <details className="lab-run-id"><summary>Run conditions</summary><p className="lab-run-meta">
             {[runTitle, setupInput(setup), POLICY_LABEL[setup.mode]].filter(Boolean).join(" · ")}

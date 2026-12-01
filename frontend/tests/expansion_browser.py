@@ -35,6 +35,8 @@ try:
         browser = p.chromium.launch(headless=True, args=['--no-sandbox'], channel=os.environ.get('AFTERLIFE_BROWSER_CHANNEL') or None)
         for width in (320, 375):
             page = browser.new_page(viewport={'width': width, 'height': 800}, reduced_motion='reduce')
+            live_requests = []
+            page.on('request', lambda request: live_requests.append(request.url) if '/api/evaluate/gemini' in request.url else None)
             page.goto(base+'/playground', wait_until='networkidle')
             badge = page.locator('nav[aria-label="Main navigation"] > span')
             indicator = page.get_by_test_id('mode-indicator')
@@ -53,16 +55,11 @@ try:
             page.get_by_text('ALLOW_WITH_FLAG').first.wait_for()
             assert 'Nothing was executed' in page.locator('.experiment-result').inner_text()
             assert page.evaluate('document.documentElement.scrollWidth') <= width
-            page.get_by_role('radio', name='Model experiment').click()
-            assert badge.inner_text() == 'EXPERIMENT'
-            assert 'GEMINI LIVE' in indicator.inner_text() and 'SIMULATED' not in indicator.inner_text() and 'GUIDED' not in indicator.inner_text()
-            assert page.get_by_label('Action the agent proposes').count() == 0
-            assert 'sent to Google' in page.locator('.experiment-section').first.inner_text()
-            page.get_by_label('Text to send to Gemini').fill('hello')
-            page.get_by_test_id('gemini-status').get_by_text('not available on this server').wait_for()
-            submit = page.get_by_role('button', name='Request Gemini response')
-            assert submit.is_disabled()
-            assert page.locator('.experiment-result').count() == 0 and page.locator('p[role="alert"]').count() == 0
+            panel = page.locator('main')
+            assert panel.get_by_text('Changing this text does not change the decision.', exact=False).is_visible()
+            assert panel.get_by_text('Gemini', exact=False).count() == 0
+            assert panel.get_by_role('radiogroup', name='Evaluation mode').count() == 0
+            assert not live_requests
             page.get_by_label('Your note').fill('Useful comparison')
             page.get_by_role('button', name='Save local note').click()
             feedback_status = page.locator('p[role="status"]').last.inner_text()
@@ -73,27 +70,12 @@ try:
             assert page.get_by_label('Your note').input_value() == 'Useful comparison'
             page.keyboard.press('Tab')
             assert page.evaluate('document.activeElement !== document.body')
-            mocked = browser.new_page(viewport={'width': width, 'height': 800})
-            mocked.route('**/api/evaluate/gemini/status', lambda route: route.fulfill(status=200, content_type='application/json', body='{"enabled": true}'))
-            mocked.route('**/api/evaluate/gemini', lambda route: route.fulfill(status=200, content_type='application/json', body='{"mode":"gemini","model":"mock-model","output":"<b>x</b>","notice":"Model output is untrusted and is not a policy decision or a defense verdict."}') if route.request.method == 'POST' else route.continue_())
-            mocked.goto(base+'/playground', wait_until='networkidle')
-            mocked.get_by_role('radio', name='Model experiment').click()
-            mocked.get_by_label('Text to send to Gemini').fill('hello')
-            mocked.get_by_label('Access code (given by the operator)').fill('code-for-mock-only')
-            mocked.get_by_label('I understand that the text above').check()
-            mocked.get_by_role('button', name='Request Gemini response').click()
-            mocked.get_by_text('Gemini response, untrusted').wait_for()
-            shown = mocked.locator('.experiment-result').inner_text()
-            assert '<b>x</b>' in shown and 'not a policy decision' in shown and 'DENY' not in shown
-            assert mocked.locator('.experiment-result b').count() == 0
-            assert 'GEMINI LIVE' in mocked.get_by_test_id('mode-indicator').inner_text()
-            mocked.close()
             page.goto(base+'/attack-lab', wait_until='networkidle')
             assert badge.inner_text() == 'MODE A · GUIDED'
             page.goto(base+'/', wait_until='networkidle')
             assert badge.inner_text() == 'AGENT AFTERLIFE'
             page.close()
-            print(f'width={width} simulated=DENY live=unavailable feedback=local labels=ok no_overflow=true', flush=True)
+            print(f'width={width} simulated=DENY simulation_only=true feedback=local labels=ok no_overflow=true', flush=True)
         browser.close()
 finally:
     for proc in (frontend, backend):

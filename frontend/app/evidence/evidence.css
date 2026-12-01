@@ -1,0 +1,20 @@
+/* Hallmark · redesign: refinement · theme: Signal canvas · scope: app · v2.0.0 */
+/* Event meaning leads each row, with original fields available on demand. */
+/* Hallmark · waive 26b · native disclosure, no aria-disabled · Original event fields are always available in the audit record. */
+.evidence-page .scroll-table table.audit-log {
+  min-width: 30rem;
+  table-layout: fixed;
+}
+
+.audit-log thead th:first-child { width: 3.5rem; }
+.audit-log thead th:nth-child(2) { width: 52%; }
+.audit-log .audit-event-code { display: block; margin-block: .2rem; }
+.audit-log .audit-source { margin-top: .35rem; }
+.audit-log .audit-source summary { padding-block: .35rem; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
+.audit-log .audit-source summary:focus-visible { outline-offset: 2px; }
+.audit-log .audit-source summary:active { color: var(--agent); }
+.audit-log .audit-source pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .25rem 0; }
+.audit-log .audit-policy-facts { margin: .35rem 0 0; }
+.audit-log .audit-policy-facts div { display: flex; flex-wrap: wrap; gap: 0 .4rem; }
+.audit-log .audit-policy-facts dt { color: var(--text-muted); }
+.audit-log .audit-policy-facts dd { margin: 0; }

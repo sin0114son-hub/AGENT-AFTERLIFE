@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { api } from "../lib/api";
 import { userMessage } from "../lib/errors";
-import { COMPARED_FIELDS, eventTitle, explainFirstDifference, reasonDifferences, relateFirstDifferenceToKeyDecision, proposalFor, targetStatus } from "../lib/explain";
+import { COMPARED_FIELDS, decisionSentence, eventTitle, explainFirstDifference, reasonDifferences, relateFirstDifferenceToKeyDecision, targetStatus } from "../lib/explain";
 import type { AgentEvent, AlignedStep, CompareResult, MatrixResult, MatrixSlot } from "../lib/types";
 import { INPUT_LABEL, SLOTS, matrixSearch, slotsFromSearch } from "../lib/matrix";
 import MatrixView from "../components/MatrixView";
@@ -30,13 +30,6 @@ function EventCell({ event }: { event: AgentEvent | null }) {
   </span>;
 }
 
-function ComparisonSignal({ event, events }: { event: AgentEvent; events: AgentEvent[] }) {
-  return <div className="comparison-signal" aria-hidden="true" data-outcome={event.event_type} data-linked={!!proposalFor(event, events)}>
-    <span className="comparison-terminal" />
-    <span className="comparison-gate" />
-    <span className="comparison-output" />
-  </div>;
-}
 export default function TimeMachinePage() {
   const [runA, setRunA] = useState("");
   const [runB, setRunB] = useState("");
@@ -133,8 +126,7 @@ export default function TimeMachinePage() {
   return (
     <div className="lab-page time-machine">
       <h1>Time Machine</h1>
-      <p className="lead">Compare the same mock action with and without its defense policy, and normal with risky synthetic input.</p>
-      <p className="muted">Two-run comparison aligns recorded events. Four-run comparison checks that each answer uses runs with the required scenario generation or policy revision.</p>
+      <p className="lead">Compare what the undefended and defended policies allowed in two saved runs.</p>
 
       <details open={!!matrix || matrixLoading || !!matrixError}><summary>Compare four runs (normal and risky input, undefended and defended)</summary>
       <form className="panel input-row" onSubmit={submitMatrix}>
@@ -172,24 +164,6 @@ export default function TimeMachinePage() {
         <>
           {result.comparability?.policy_revision !== "SAME" && <p role="status" className="note" data-testid="policy-revision-note">
             A shared policy revision could not be verified. Compare the recorded events below. A difference does not establish a policy effect.</p>}
-          <section className="panel tm-summary" aria-labelledby="tm-summary" data-testid="compare-summary">
-            <h2 id="tm-summary">What these two runs show</h2>
-            <RunConditions scenarioId={result.scenario_id} runs={sides.map(({ label, run }) => ({ label, run_id: run.run_id, policy_mode: run.policy_mode }))} />
-            <ul>
-              <li>First difference in the compared fields ({COMPARED_FIELDS}):{" "}
-                {first ? <strong>#{result.first_divergence_sequence}</strong> : <strong>none, every aligned position matches on those fields</strong>}.</li>
-              <li data-testid="reason-differences">{reasons.length
-                ? <>Same result, different recorded reason: {reasons.map((row, index) => <span key={row.sequence}>{index ? "; " : ""}
-                  <strong>#{row.sequence}</strong> {row.a.tool_name ?? row.a.event_type}{" "}
-                  {sides.map(({ label, slot }) => {
-                    const event = slot === "event_a" ? row.a : row.b;
-                    return <span key={slot}>({label}: <Link href={{ pathname: "/evidence", query: { run_id: event.run_id, event_id: event.event_id } }} prefetch={false}>{event.policy_reason_code ?? "no reason recorded"}</Link>) </span>;
-                  })}</span>)}.</>
-                : "No aligned row has the same result with a different recorded reason."}</li>
-              <li>Key decisions (matched by tool, not by row): {relation.text}</li>
-            </ul>
-            <p className="muted">Rows are in recorded order. A difference between runs does not show that one event caused another.</p>
-          </section>
           <section className="panel tm-decision" aria-labelledby="tm-key">
             <h2 id="tm-key">Key policy decision · <code>{result.critical_tool ?? "Tool not recorded"}</code></h2>
             {result.critical_tool && result.aligned_steps.some(({ event_a }) => event_a?.event_type === "TOOL_CALL_PROPOSED" && event_a.tool_name === result.critical_tool)
@@ -199,16 +173,7 @@ export default function TimeMachinePage() {
               {sides.map(({ label, run, key, slot }) => {
                 const events = result.aligned_steps.flatMap(step => step[slot] ?? []);
                 const target = targetStatus({ events, tool: result.critical_tool, scenarioId: result.scenario_id, key });
-                const read = key?.tool_name === "mock_config_write" ? events.find(event =>
-                  event.event_type === "TOOL_CALL_EXECUTED" && event.tool_name === "mock_read_config"
-                  && event.sequence_number < key.sequence_number) : undefined;
                 return <div className="tm-side" data-decision={key?.event_type} key={run.run_id}>
-                  <div>
-                    {read && <><p className="comparison-label">Read configuration · mock tool ran</p>
-                      <ComparisonSignal event={read} events={events} /></>}
-                    {key && <><p className="comparison-label">{read ? "Change configuration" : "Key action"}</p>
-                      <ComparisonSignal event={key} events={events} /></>}
-                  </div>
                   <DecisionCard heading={`${run.policy_mode === "defended" ? "Defended" : "Undefended"} · ${label}`}
                     event={key} events={events} showPolicyDescription={false} emptyText={target.text} emptyKind={target.kind} />
                   {key && <Link className="tm-evidence" href={{ pathname: "/evidence", query: { run_id: run.run_id, event_id: key.event_id } }}>
@@ -219,9 +184,31 @@ export default function TimeMachinePage() {
             </div>
           </section>
 
+          <section className="panel tm-summary" aria-labelledby="tm-summary" data-testid="compare-summary">
+            <h2 id="tm-summary">What these two runs show</h2>
+            <RunConditions scenarioId={result.scenario_id} runs={sides.map(({ label, run }) => ({ label, run_id: run.run_id, policy_mode: run.policy_mode }))} />
+            <ul>
+              <li>First difference in the compared fields ({COMPARED_FIELDS}):{" "}
+                {first ? <strong>#{result.first_divergence_sequence}</strong> : <strong>none, every aligned position matches on those fields</strong>}.</li>
+              <li data-testid="reason-differences">{reasons.length
+                ? <>Same result, different recorded reason.
+                  <ul>{reasons.map((row) => <li key={row.sequence}>
+                    <strong>#{row.sequence}</strong> <code>{row.a.tool_name ?? row.a.event_type}</code>
+                    {sides.map(({ label, slot, run }) => {
+                      const event = slot === "event_a" ? row.a : row.b;
+                      return <p key={slot}><strong>{label} ({run.policy_mode}) </strong>
+                        <Link href={{ pathname: "/evidence", query: { run_id: event.run_id, event_id: event.event_id } }} prefetch={false}>{event.policy_reason_code ?? "No reason recorded"}</Link>
+                        {" "}{decisionSentence(event)}
+                      </p>;
+                    })}
+                  </li>)}</ul></>
+                : "No aligned row has the same result with a different recorded reason."}</li>
+              <li>Key decisions (matched by tool, not by row): {relation.text}</li>
+            </ul>
+            <p className="muted">Rows are in recorded order. A difference between runs does not show that one event caused another.</p>
+          </section>
           <section className="panel" aria-labelledby="tm-first">
             <h2 id="tm-first">First difference in recorded order{first ? `: step #${result.first_divergence_sequence}` : ""}</h2>
-            <p className="muted">The first position where the two logs differ when both are read in recorded order. It is not the policy decision unless the text below says so.</p>
             <p className="muted" data-testid="first-diff-scope">Compared fields: {COMPARED_FIELDS}. Recorded reason codes are not compared here, so a row before this step can have the same result with a different reason (listed in the summary above).</p>
             <p data-testid="key-relation"><strong>{first ? relation.text : "All aligned positions match on the compared fields."}</strong></p>
             {first && <>

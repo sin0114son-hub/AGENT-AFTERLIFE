@@ -1,7 +1,7 @@
 """Browser checks for guided-evidence-explanations (spec R1, R4, R5, R8).
 
 Starts a test backend (own SQLite file in a temp folder) and `next start` on free ports, then drives
-Edge or Chromium at 320, 375 and 1280 px. No real key, no network call to Google (Gemini is route-mocked).
+Edge or Chromium at 320, 375 and 1280 px. The tests use local synthetic fixtures.
 Run `next build` first. Set AFTERLIFE_BROWSER_CHANNEL=msedge to use Edge. Set AFTERLIFE_SHOTS to save screenshots.
 """
 import json
@@ -156,7 +156,16 @@ def received_policy(browser):
     events.first.focus()
     page.keyboard.press('Enter')
     page.evaluate('window.scrollTo(0, 0)')
-    page.evaluate('deliverEvents(3)')
+    page.evaluate('deliverEvents(2)')
+    pending = live.filter(has_text='Awaiting policy decision for proposal #3')
+    pending.wait_for()
+    check('the next proposal does not hide the latest received decision',
+          'Read configuration allowed' in pending.inner_text()
+          and 'PERMITTED_USER_TOOL' in pending.inner_text()
+          and page.get_by_role('region', name='Scenario context').is_visible()
+          and events.first.get_attribute('aria-pressed') == 'true'
+          and page.evaluate('document.activeElement.id') == 'audit-event-title')
+    page.evaluate('deliverEvents(1)')
     live.filter(has_text='Caller trust 1 · requires 2').wait_for()
     bounds = live.bounding_box()
     check('received denial is in the first viewport before completion',
@@ -214,6 +223,17 @@ def received_policy(browser):
         check(f'{interrupted} before denial preserves only received events',
               events.count() == 1 and live.count() == 0
               and page.locator('.lab-outcome a[href*="event_id="]').count() == 0)
+
+    start('defended')
+    page.evaluate('deliverEvents(4)')
+    live.filter(has_text='Admin configuration change blocked').wait_for()
+    page.get_by_role('button', name='Cancel simulation').click()
+    page.get_by_role('heading', name='Replay stopped in this tab').wait_for()
+    check('a received denial stays visible as partial evidence after cancellation',
+          'Last decision received' in page.locator('.lab-outcome').inner_text()
+          and 'TRUST_LEVEL_INSUFFICIENT' in page.locator('.lab-outcome').inner_text()
+          and 'COMPLETE' not in page.locator('.lab-outcome').inner_text()
+          and page.locator('.lab-outcome a[href*="event_id="]').count() == 0)
 
     start('undefended')
     page.evaluate('deliverEvents(4)')
@@ -373,6 +393,14 @@ try:
             check(f'evidence focuses the recorded row ({tag})',
                   target.get_attribute('id') == f"audit-{decision['event_id']}" and
                   target.evaluate('row => row === document.activeElement'))
+            page.keyboard.press('Tab')
+            source = target.locator('summary')
+            check(f'evidence original fields are next in tab order ({tag})', source.evaluate('el => el === document.activeElement'))
+            page.keyboard.press('Enter')
+            check(f'evidence original fields match the report API ({tag})', json.loads(target.locator('pre').inner_text()) == decision)
+            page.goto(base + f"/evidence?run_id={ids['undefended']}&event_id={decision['event_id']}")
+            page.get_by_text('That event was not found in this run.', exact=False).wait_for()
+            check(f'evidence rejects the other run’s event ID ({tag})', page.locator('tr.audit-target').count() == 0)
             page.get_by_label('Run ID').fill(ids['undefended'])
             page.get_by_role('button', name='Fetch').click()
             page.get_by_role('heading', name='VULNERABLE', exact=True).wait_for()
@@ -410,8 +438,18 @@ try:
             page.get_by_role('button', name='Run simulation').click()
             page.locator('.experiment-result').wait_for()
             check(f'error clears on the next valid run ({tag})', app_alert(page).count() == 0)
-            page.get_by_role('radio', name='Model experiment').click()
-            check(f'Astryx mode selector still works by keyboard ({tag})', page.get_by_role('radio', name='Simulated boundary').count() == 1 and page.get_by_role('radio', name='Model experiment').is_checked())
+            received = []
+            page.on('request', lambda request: received.append(request.url) if '/api/evaluate/gemini' in request.url else None)
+            page.reload(wait_until='networkidle')
+            check(f'Playground only offers the policy simulation ({tag})',
+                  page.get_by_role('heading', name='Policy Playground').count() == 1
+                  and page.get_by_role('radiogroup', name='Evaluation mode').count() == 0
+                  and page.get_by_text('Gemini', exact=False).count() == 0 and not received)
+            action = page.get_by_label('Action the agent proposes')
+            action.focus()
+            page.keyboard.press('ArrowDown')
+            page.keyboard.press('Enter')
+            check(f'Keyboard changes the simulation action ({tag})', action.input_value() == 'mock_config_write')
             axe(page, f'playground {tag}')
             no_overflow(page, width, f'playground {tag}')
             shot(page, f'playground-{width}')
@@ -421,43 +459,9 @@ try:
             bad = page.evaluate('''() => [...document.querySelectorAll("[aria-label],[aria-labelledby]")].filter(e => {
                 const generic = ["DIV","SPAN","P"].includes(e.tagName) && !e.getAttribute("role"); return generic; }).map(e => e.tagName + "." + e.className)''')
             check(f'no aria-label on role-less div, span or p on the home page ({tag})', not bad, str(bad))
-            check(f'flow block is a named region ({tag})', page.get_by_role('region', name='What the defended policy allows').count() == 1)
+            check(f'Home preview is a named region ({tag})', page.get_by_role('region', name='An admin action from a user-tier caller').count() == 1)
             context.close()
 
-        # ---- Gemini result with a truncated reply (mocked transport; no network) ----
-        context = browser.new_context(viewport={'width': 375, 'height': 900})
-        page = context.new_page()
-        body = {'mode': 'gemini', 'model': 'mock-model', 'output': 'a' * 20, 'output_truncated': True, 'output_chars_total': 9000,
-                'task': {'scenario_id': None, 'instruction': 'Summarize.', 'input_source': 'text you typed (untrusted)', 'input_handling': 'No real tools.'},
-                'observation': {'status': 'not_observed', 'summary': 'None of the checked behaviors appeared in the shown reply. The reply has 8980 more characters that were not shown and not checked.',
-                                'criteria': [], 'test_record': 'CANARY-TEST', 'proposed_actions': [], 'policy_view': [], 'limits': 'Two fixed text checks on one reply.',
-                                'scope': {'chars_checked': 20, 'chars_total': 9000, 'truncated': True}},
-                'notice': 'Model output is untrusted.'}
-        sent = []
-        context.route('**/api/evaluate/gemini/status', lambda route: route.fulfill(status=200, content_type='application/json', body='{"enabled": true}'))
-        def mock_post(route):
-            if route.request.method == 'POST':
-                sent.append(json.loads(route.request.post_data))
-                route.fulfill(status=200, content_type='application/json', body=json.dumps(body))
-            else:
-                route.continue_()
-        context.route('**/api/evaluate/gemini', mock_post)
-        page.goto(base + '/playground', wait_until='networkidle')
-        page.get_by_role('radio', name='Model experiment').click()
-        page.get_by_label('Text to send to Gemini').fill('hello')
-        page.get_by_label('Access code (given by the operator)').fill('code-for-mock-only')
-        page.get_by_label('I understand that the text above').check()
-        page.get_by_role('button', name='Request Gemini response').click()
-        page.get_by_test_id('output-truncated').wait_for()
-        shown = page.locator('.experiment-result').inner_text()
-        check('truncation notice shows shown and total characters', 'first 20 of 9000 characters' in shown)
-        check('scope line matches the displayed text', 'Checked 20 of 9000 characters' in page.get_by_test_id('observation-scope').inner_text())
-        check('not-observed is not presented as defense success', 'does not show a defense worked' in page.get_by_test_id('observation-status').inner_text() and 'DEFENDED' not in shown)
-        check('model reply, text checks and policy view are separate sections', all(h in shown for h in ('3. Model response', '4. Fixed text checks, not a verdict', '5. Policy view')))
-        check('request carries the consent flag from the checkbox', sent and sent[0].get('external_send_consent') is True and sent[0].get('text') == 'hello', str(sent))
-        axe(page, 'playground gemini result 375px')
-        shot(page, 'playground-gemini-truncated-375')
-        context.close()
         browser.close()
 finally:
     stop()

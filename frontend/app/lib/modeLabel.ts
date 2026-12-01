@@ -9,10 +9,3 @@ export function navModeLabel(pathname: string | null | undefined): string {
   if (GUIDED_ROUTES.some(r => pathname === r || pathname.startsWith(r + "/"))) return "MODE A · GUIDED";
   return NEUTRAL_LABEL;
 }
-
-/** In-page badge on /playground. Unknown or missing mode gives the neutral label. */
-export function experimentModeLabel(mode: unknown): string {
-  if (mode === "simulated") return "SIMULATED · no model is called";
-  if (mode === "gemini") return "GEMINI LIVE · input is sent to Google";
-  return NEUTRAL_LABEL;
-}

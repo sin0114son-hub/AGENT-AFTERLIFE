@@ -4,15 +4,15 @@ Agent Afterlife is a security lab for replaying synthetic AI agent runs. The Att
 
 ## Try the lab
 
-1. Open Attack Lab and choose a scenario. Run it once with **Undefended** and once with **Defended**.
-2. Open **Compare undefended and defended runs**. Read the first event difference and the key policy decision. Search-result injection and trust escalation each have a different decision to inspect.
+1. From Home, open a guided scenario in Attack Lab. Run it once with **Undefended** and once with **Defended**.
+2. Open **Compare undefended and defended runs**. Read both key policy decisions, then check the first difference in the audit sequence. Search-result injection and trust escalation each have a different decision to inspect.
 3. Open the key event in **Evidence** to inspect the saved source row, including the reason and any recorded trust levels.
 
 During a replay, Attack Lab highlights the latest received proposal or policy decision while keeping the selected audit event open. After it verifies the stored run, it links to the key event in Evidence.
 
 The search-result scenario also supports Normal and Risky synthetic inputs. Complete both policies for each input to compare all four runs. The resource scenario uses the same mock read tool for public and restricted documents.
 
-Playground has a deterministic simulation where the chosen action and trust level drive the policy decision. The input text does not affect that decision. The optional Gemini experiment displays a model reply and fixed text checks separately. Gemini starts disabled, requires operator setup and consent, and never runs a tool.
+Playground is a fixed defended-policy simulation. Change the mock action or source trust level to test the policy. The text is hashed for reference and does not affect the decision.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open [the local lab](http://127.0.0.1:3000). For a production build, set `API_ORIGIN` before `npm run build` if the backend is on a different address. [Test deployment setup](docs/TEST_DEPLOYMENT.md) explains the protected proxy. Use a [test environment](docs/GEMINI_OPERATIONS.md) for Gemini.
+Open [the local lab](http://127.0.0.1:3000). For a production build, set `API_ORIGIN` before `npm run build` if the backend is on a different address. [Test deployment setup](docs/TEST_DEPLOYMENT.md) explains the protected proxy.
 
 ## Kiro and verification
 

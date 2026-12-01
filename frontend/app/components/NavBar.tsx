@@ -6,9 +6,9 @@ import { navModeLabel } from "../lib/modeLabel";
 const links = [
   { href: "/", label: "Home" },
   { href: "/attack-lab", label: "Attack Lab" },
-  { href: "/playground", label: "Your experiment" },
   { href: "/time-machine", label: "Time Machine" },
   { href: "/evidence", label: "Evidence" },
+  { href: "/playground", label: "Playground" },
 ];
 export default function NavBar() {
   const path = usePathname();

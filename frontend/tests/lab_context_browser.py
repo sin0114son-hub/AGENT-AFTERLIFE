@@ -121,7 +121,7 @@ def flow_a():
         page = browser.new_page(viewport={"width": 1280, "height": 800})
 
         # Home -> scenario 02 -> run
-        page.goto(env.base + "/"); page.get_by_role("link", name="Start a guided scenario").click()
+        page.goto(env.base + "/"); page.get_by_role("link", name="Open trust boundary case").click()
         page.wait_for_selector("#scenario-select"); page.wait_for_function("document.querySelector('#scenario-select').value !== ''")
         check.note(f"A0 after Home link: {settings(page)}")
         start_and_wait(page)
@@ -136,6 +136,10 @@ def flow_a():
         stale = page.locator("[data-testid=stale-run-note]")
         check("A2 a note says the result below is an earlier run, not the current settings", stale.count() == 1 and "earlier run" in stale.inner_text().lower(), stale.inner_text() if stale.count() else "no note")
         check("A2 the earlier run is labelled with its own scenario (02), not the current one", sh["meta"] is not None and "admin action" in sh["meta"].lower(), str(sh))
+
+        brief = page.get_by_role("region", name="Scenario context").inner_text()
+        check("A2 the selected scenario brief updates while the old outcome stays visible",
+              "Normal task" in brief and "search" in brief.lower() and "configuration" not in brief.lower(), brief)
 
         # Run 01 Risky (default), then the opposite policy
         page.get_by_role("button", name="Start simulation").click()
@@ -238,6 +242,9 @@ def flow_bc():
         check("B1 the summary says #2 has the same result but a different recorded reason", re.search(r"#2", summary) is not None and "reason" in summary.lower(), summary[:300])
         scope = text(page, "[data-testid=first-diff-scope]")
         check("B1 the first-difference section says which fields it compares and that reason codes are not among them", "reason" in scope.lower() and "not" in scope.lower(), scope[:200])
+        reason_text = text(page, "[data-testid=reason-differences]").lower()
+        check("B1 the reason difference explains why both policies allowed the read",
+              "no trust" in reason_text and ("meets" in reason_text or "every gate passed" in reason_text), reason_text)
         links = page.locator("[data-testid=reason-differences] a")
         hrefs = [links.nth(i).get_attribute("href") for i in range(links.count())]
         want = {(r, e["event_id"]) for r in (s2u, s2d) for e in ev(r) if e["sequence_number"] == 2}
